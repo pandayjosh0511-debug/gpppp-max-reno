@@ -13,7 +13,8 @@ export type Product = {
 
 const historicLabels: Record<string,string> = {"decking":"Timber decking","slats":"Decking slats","boards":"Timber boards","oils":"Deck treatments","substructure":"Structural timber","laminated-beams":"Laminated beams"};
 const historicImage: Record<string,string> = {"decking":"historic-decking","slats":"historic-slats","boards":"historic-boards","oils":"historic-oils","substructure":"historic-substructure","laminated-beams":"historic-laminated-beams"};
-const archivedProducts: Product[] = historicalRows.map(([category,name,historicalPrice],index) => {
+const archivedProducts: Product[] = historicalRows.flatMap(([category,name,historicalPrice],index): Product[] => {
+ if (category === 'oils') return [];
  const image = '/images/catalogue/' + historicImage[category] + '.svg';
  const amount = Number(historicalPrice.replace(/[^0-9.]/g, ''));
  const vatKnown = /ex VAT/i.test(historicalPrice);
@@ -27,7 +28,7 @@ const archivedProducts: Product[] = historicalRows.map(([category,name,historica
   'laminated-beams': 'Laminated pine beam in the listed dimensions. Confirm treatment, grade and engineering requirements before installation.'
  };
  const summary = /screws/i.test(name) ? 'Stainless steel decking screws in the listed size.' : descriptions[category];
- return { id: 'historic-'+(index+1),slug:'historic-'+(index+1),name,category:historicLabels[category],categorySlug:category,price,shortDescription:summary,description: name + '. ' + summary + ' Contact Reno Decks to confirm availability and final quotation.',overview:summary,image,gallery:[image],finishes:[],features:['Original catalogue listing','Availability subject to confirmation'],details:[{label:'Original shop price',value:historicalPrice},{label:'VAT',value:vatKnown?'Excluded from listed price':'Not specified in archived listing; confirm on enquiry'},{label:'Images',value:'Temporary illustrative reference'}],featured:false };
+ return [{ id: 'historic-'+(index+1),slug:'historic-'+(index+1),name,category:historicLabels[category],categorySlug:category,price,shortDescription:summary,description: name + '. ' + summary + ' Contact Reno Decks to confirm availability and final quotation.',overview:summary,image,gallery:[image],finishes:[],features:['Original catalogue listing','Availability subject to confirmation'],details:[{label:'Original shop price',value:historicalPrice},{label:'VAT',value:vatKnown?'Excluded from listed price':'Not specified in archived listing; confirm on enquiry'},{label:'Images',value:'Temporary illustrative reference'}],featured:false }];
 });
 
 const individualProducts: Product[] = [
@@ -77,7 +78,6 @@ export const categories = [
   { name: "Timber decking", slug: "decking", image: "https://images.unsplash.com/photo-1516594762805-9a87a90b9ca6?auto=format&fit=crop&w=1200&q=80" },
   { name: "Decking slats", slug: "slats", image: "https://images.unsplash.com/photo-1466637574441-749b8f19452f?auto=format&fit=crop&w=1200&q=80" },
   { name: "Timber boards", slug: "boards", image: "https://images.unsplash.com/photo-1545324418-cc1a3a10f4f8?auto=format&fit=crop&w=1200&q=80" },
-  { name: "Deck treatments", slug: "oils", image: "https://images.unsplash.com/photo-1503394324252-6b2e60a47d21?auto=format&fit=crop&w=1200&q=80" },
   { name: "Structural timber", slug: "substructure", image: "https://images.unsplash.com/photo-1565178899192-71e7b3e6c8e6?auto=format&fit=crop&w=1200&q=80" },
   { name: "Laminated beams", slug: "laminated-beams", image: "https://images.unsplash.com/photo-1493946740644-2d83a1dcb18e?auto=format&fit=crop&w=1200&q=80" },
 
