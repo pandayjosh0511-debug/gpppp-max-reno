@@ -6,6 +6,8 @@ import { useCart, formatPrice } from '@/context/CartContext';
 export function CartPage() {
   const { lines, remove, updateQuantity, clear, subtotal, count } = useCart();
   const [quoteOpen, setQuoteOpen] = useState(false);
+  const enquiryBody = ['Hello RenoDecks,', '', 'Please quote on the following materials:', ...lines.map(line => line.name + (line.finish ? ' — ' + line.finish : '') + ' | Qty: ' + line.quantity + ' | ' + formatPrice(line.price)), '', 'Please confirm VAT, availability and delivery.', ''].join('\n');
+  const enquiryHref = 'mailto:info@renodecks.co.za?subject=' + encodeURIComponent('RenoDecks materials quotation request') + '&body=' + encodeURIComponent(enquiryBody);
 
   if (lines.length === 0) {
     return (
@@ -147,7 +149,7 @@ export function CartPage() {
                 </Link>
 
                 <p className="text-[0.6rem] text-ink/40 mt-6 leading-relaxed">
-                  Demonstration only — no orders, quotations or payments are processed on this preview website.
+                  Prices are indicative archived catalogue prices. Confirm VAT, availability and delivery in your quotation. No online payment is required.
                 </p>
               </div>
             </div>
@@ -206,8 +208,7 @@ export function CartPage() {
               <div className="flex items-start gap-3 bg-copper/5 border border-copper/20 p-4 mb-6">
                 <Info className="h-5 w-5 text-copper shrink-0 mt-0.5" strokeWidth={1.5} />
                 <p className="text-xs text-ink/70 leading-relaxed">
-                  <strong className="text-ink">Demonstration Only</strong> — Quotations, orders and payments are not
-                  enabled on this preview website. No information has been submitted or stored.
+                  <strong className="text-ink">Request a quotation</strong> — Open your email application to send this selection to RenoDecks. No payment is required.
                 </p>
               </div>
 
@@ -215,9 +216,9 @@ export function CartPage() {
                 <Link to="/shop" onClick={() => setQuoteOpen(false)} className="btn-outline !border-ink/20 text-ink/70 flex-1 justify-center !text-[0.65rem]">
                   Continue Shopping
                 </Link>
-                <button onClick={() => setQuoteOpen(false)} className="btn-primary flex-1 !text-[0.65rem]">
-                  Close
-                </button>
+                <a href={enquiryHref} className="btn-primary flex-1 !text-[0.65rem]">
+                  Email Enquiry
+                </a>
               </div>
             </div>
           </div>
