@@ -54,6 +54,8 @@ export function ContactPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (validate()) {
+      const body = ['Name: ' + form.name, 'Email: ' + form.email, 'Phone: ' + form.phone, 'Project type: ' + form.projectType, 'Product interest: ' + form.productInterest, '', form.message].join('\n');
+      window.location.href = 'mailto:info@renodecks.co.za?subject=' + encodeURIComponent('RenoDecks project enquiry') + '&body=' + encodeURIComponent(body);
       setSubmitted(true);
     }
   };
@@ -101,27 +103,27 @@ export function ContactPage() {
                 <Phone className="h-5 w-5 text-copper" strokeWidth={1.5} />
                 <div>
                   <p className="text-[0.6rem] uppercase tracking-wider-2 text-ink/50">Phone</p>
-                  <p className="text-sm text-ink/80">+27 00 000 0000</p>
+                  <p className="text-sm text-ink/80">+27 82 495 1628</p>
                 </div>
               </div>
               <div className="flex items-center gap-4">
                 <Mail className="h-5 w-5 text-copper" strokeWidth={1.5} />
                 <div>
                   <p className="text-[0.6rem] uppercase tracking-wider-2 text-ink/50">Email</p>
-                  <p className="text-sm text-ink/80">hello@renodecks.example</p>
+                  <p className="text-sm text-ink/80">info@renodecks.co.za</p>
                 </div>
               </div>
               <div className="flex items-center gap-4">
                 <MapPin className="h-5 w-5 text-copper" strokeWidth={1.5} />
                 <div>
                   <p className="text-[0.6rem] uppercase tracking-wider-2 text-ink/50">Studio</p>
-                  <p className="text-sm text-ink/80">By appointment — South Africa</p>
+                  <p className="text-sm text-ink/80">5 Station Rd, Montague Gardens, Cape Town, 7441</p>
                 </div>
               </div>
             </div>
 
             <p className="text-xs text-ink/40 mt-8">
-              Contact details shown are placeholders for this demonstration website.
+              Contact our Cape Town head office for project and material enquiries.
             </p>
           </Reveal>
 
@@ -133,12 +135,12 @@ export function ContactPage() {
                   <div className="flex h-16 w-16 items-center justify-center border border-copper rounded-full mb-6">
                     <Check className="h-8 w-8 text-copper" strokeWidth={1.5} />
                   </div>
-                  <h3 className="heading-serif text-3xl text-ink mb-4">Preview Only</h3>
+                  <h3 className="heading-serif text-3xl text-ink mb-4">Email Enquiry</h3>
                   <p className="text-sm text-ink/60 mb-2 max-w-xs">
-                    Your enquiry details were validated in this demonstration.
+                    Your enquiry has been prepared in your email application.
                   </p>
                   <p className="text-sm text-copper font-medium mb-8">
-                    No enquiry has been sent.
+                    Please send the email to complete your enquiry.
                   </p>
                   <button
                     onClick={() => {
@@ -245,11 +247,11 @@ export function ContactPage() {
                   </div>
 
                   <button type="submit" className="btn-primary w-full">
-                    Preview Enquiry <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                    Prepare Email Enquiry <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
                   </button>
 
                   <p className="text-[0.6rem] text-ink/40 leading-relaxed text-center">
-                    Demonstration only — no enquiry will be sent and no information is stored.
+                    Opens your email application with your enquiry details. Please send the email to complete your request.
                   </p>
                 </form>
               )}
