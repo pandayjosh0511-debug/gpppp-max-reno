@@ -190,7 +190,7 @@ export function HomePage() {
         <div className="container-lux">
           <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-5">
             <div>
-              <p className="eyebrow mb-4">Selected Concepts</p>
+              <p className="eyebrow mb-4">Selected Projects</p>
               <h2 className="heading-arch text-4xl text-ink md:text-5xl">Spaces Transformed.</h2>
             </div>
             <Link to="/projects" className="btn-ghost">
@@ -206,7 +206,7 @@ export function HomePage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/20 to-transparent" />
                   </div>
                   <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
-                    <p className="mb-2 text-[0.6rem] uppercase tracking-wider-2 text-champagne">{project.category} — Concept</p>
+                    <p className="mb-2 text-[0.6rem] uppercase tracking-wider-2 text-champagne">{project.category}</p>
                     <h3 className="mb-2 text-xl font-light text-porcelain md:text-2xl">{project.title}</h3>
                     <span className="inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-wider-2 text-champagne">
                       View Project <ArrowRight className="h-3.5 w-3.5 arrow-anim" strokeWidth={1.5} />
