@@ -1,3 +1,4 @@
+import { BeamSelectors } from '@/components/BeamSelectors';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { X, Plus, Minus, ArrowRight, Check } from 'lucide-react';
@@ -76,7 +77,8 @@ export function QuickView({
             <p className="price-display mb-6 text-3xl text-ink">{selectionDisplay(product, finish) ?? formatPrice(price)}</p>
 
             {/* Variant selector */}
-            {product.variants && !product.finishes.length && <div className="mb-6"><label className="block text-xs uppercase mb-3">Size / configuration</label><select className="input-lux text-ink bg-white" value={finish} onChange={e => setFinish(e.target.value)}>{product.variants.map(v => <option key={v.slug} value={v.label}>{v.label}</option>)}</select></div>}
+            {product.categorySlug === 'laminated-beams' && <BeamSelectors product={product} selection={finish} onChange={setFinish} />}
+            {product.categorySlug !== 'laminated-beams' && product.variants && !product.finishes.length && <div className="mb-6"><label className="block text-xs uppercase mb-3">Size / configuration</label><select className="input-lux text-ink bg-white" value={finish} onChange={e => setFinish(e.target.value)}>{product.variants.map(v => <option key={v.slug} value={v.label}>{v.label}</option>)}</select></div>}
             {/* Finishes */}
             <div className="mb-6">
               <p className="text-[0.6rem] uppercase tracking-wider-2 text-ink/50 mb-3">Finish</p>

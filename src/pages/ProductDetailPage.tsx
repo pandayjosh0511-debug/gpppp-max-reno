@@ -1,3 +1,4 @@
+import { BeamSelectors } from '@/components/BeamSelectors';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Plus, Minus, Check, ArrowRight, ArrowLeft, Eye, Maximize2 } from 'lucide-react';
@@ -92,7 +93,8 @@ export function ProductDetailPage() {
             <p className="price-display mb-8 text-3xl text-champagne md:text-4xl">{selectionDisplay(product, finish) ?? formatPrice(price)}</p>
 
             {/* Variant selector */}
-            {product.variants && !product.finishes.length && <div className="mb-6"><label className="block text-xs uppercase mb-3">Size / configuration</label><select className="input-lux text-ink bg-white" value={finish} onChange={e => setFinish(e.target.value)}>{product.variants.map(v => <option key={v.slug} value={v.label}>{v.label}</option>)}</select></div>}
+            {product.categorySlug === 'laminated-beams' && <BeamSelectors product={product} selection={finish} onChange={setFinish} />}
+            {product.categorySlug !== 'laminated-beams' && product.variants && !product.finishes.length && <div className="mb-6"><label className="block text-xs uppercase mb-3">Size / configuration</label><select className="input-lux text-ink bg-white" value={finish} onChange={e => setFinish(e.target.value)}>{product.variants.map(v => <option key={v.slug} value={v.label}>{v.label}</option>)}</select></div>}
             {/* Finishes */}
             <div className="mb-8">
               <p className="text-[0.6rem] uppercase tracking-wider-2 text-porcelain/50 mb-3">

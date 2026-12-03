@@ -15,7 +15,6 @@ const shopLinks = [
   { label: 'Cladding', path: '/shop?category=cladding' },
   { label: 'Fascia Boards', path: '/shop?category=fascia-boards' },
   { label: 'Balustrades', path: '/shop?category=balustrades' },
-  { label: 'Accessories', path: '/shop?category=accessories' },
 ];
 
 export function Footer() {

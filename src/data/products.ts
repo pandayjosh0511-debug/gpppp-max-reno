@@ -59,7 +59,9 @@ const familyRules: [RegExp,string][] = [
  [/Stainless Steel Decking Screws/i,'Stainless Steel Decking Screws'], [/^Garapa Decking Slats/i,'Garapa Decking Slats'], [/^Garapa Decking/i,'Garapa Timber Decking'], [/Red Grandis/i,'Red Grandis Decking Slats'], [/Marine Ply/i,'Marine Plywood'], [/Pine Ply/i,'Pine Plywood C+C'], [/Hardboard/i,'Standard Hardboard'], [/shutterply/i,'Shutterply UT C+C York'], [/Deck Degrayer/i,'Deck Degrayer'], [/LOBA DeckOil/i,'LOBA DeckOil Transparent'], [/Structural Garapa/i,'Structural Garapa AD'], [/Pine Laminated Beam/i,'Pine Laminated Beam Azure TRT'], [/(?:Timmdek )?Rockies Decking/i,'Rockies Decking']
 ];
 const groups = new Map<string, Product[]>();
+// Hidden for Max's review; source entries retained for later restoration.
 for (const item of individualProducts) {
+ if (item.categorySlug === 'accessories' || /Stainless Steel Decking Screws/i.test(item.name)) continue;
  const family = familyRules.find(([pattern]) => pattern.test(item.name))?.[1] ?? item.name;
  groups.set(family, [...(groups.get(family) ?? []), item]);
 }
@@ -87,7 +89,6 @@ export const categories = [
   { name: "Cladding", slug: 'cladding', image: products.find(p => p.slug === 'rockies-2d-cladding')!.image },
   { name: "Fascia Boards", slug: 'fascia-boards', image: products.find(p => p.slug === 'rockies-trim-board')!.image },
   { name: "Balustrades", slug: 'balustrades', image: products.find(p => p.slug === 'composite-baluster')!.image },
-  { name: "Accessories", slug: 'accessories', image: products.find(p => p.slug === 'decking-starter-clips')!.image },
 ];
 export const allFinishes: string[] = Array.from(new Set(products.flatMap(p => p.finishes.map(f => f.name)))).sort();
 export function getProduct(slug: string): Product | undefined { return products.find(p => p.slug === slug || p.variants?.some(v => v.slug === slug)); }
