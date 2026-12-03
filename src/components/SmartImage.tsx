@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 
 type SmartImageProps = {
   src: string;
+  whiteBackground?: boolean;
   alt: string;
   className?: string;
   imgClassName?: string;
@@ -10,7 +11,7 @@ type SmartImageProps = {
 };
 
 
-export function SmartImage({ src, alt, className = '', imgClassName = '', loading = 'lazy', fetchPriority }: SmartImageProps) {
+export function SmartImage({ src, alt, className = '', imgClassName = '', loading = 'lazy', fetchPriority, whiteBackground = false }: SmartImageProps) {
   const [loaded, setLoaded] = useState(false);
   
   const [errored, setErrored] = useState(false);
@@ -21,13 +22,13 @@ export function SmartImage({ src, alt, className = '', imgClassName = '', loadin
   }, [src]);
 
   return (
-    <div className={`relative overflow-hidden bg-gradient-to-br from-sage via-ink to-obsidian ${className}`}>
+    <div className={`relative overflow-hidden ${whiteBackground ? 'bg-white' : 'bg-gradient-to-br from-sage via-ink to-obsidian'} ${className}`}>
       {!loaded && !errored && (
-        <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-sage/40 via-ink/60 to-obsidian/80" />
+        <div className={`absolute inset-0 animate-pulse ${whiteBackground ? "bg-neutral-100" : "bg-gradient-to-br from-sage/40 via-ink/60 to-obsidian/80"}`} />
       )}
       {errored ? (
-        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-sage via-ink to-obsidian">
-          <span className="text-[0.6rem] uppercase tracking-ultra-wide text-champagne/60">Image unavailable</span>
+        <div className={`absolute inset-0 flex items-center justify-center ${whiteBackground ? "bg-white text-ink/50" : "bg-gradient-to-br from-sage via-ink to-obsidian text-champagne/60"}`}>
+          <span className="text-[0.6rem] uppercase tracking-ultra-wide">Image unavailable</span>
         </div>
       ) : (
         <img

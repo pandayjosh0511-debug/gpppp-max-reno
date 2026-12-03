@@ -64,8 +64,8 @@ export function QuickView({
 
         <div className="grid md:grid-cols-2 gap-0">
           {/* Image */}
-          <div className="relative aspect-square md:aspect-auto bg-sage/20">
-            <SmartImage src={variant?.image ?? product.image} alt={product.name} className="h-full w-full" />
+          <div className="relative aspect-square md:aspect-auto bg-white">
+            <SmartImage whiteBackground src={variant?.image ?? product.image} alt={product.name} className="h-full w-full" imgClassName="!object-contain p-5" />
           </div>
 
           {/* Details */}

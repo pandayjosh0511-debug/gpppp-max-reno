@@ -61,10 +61,10 @@ export function ProductDetailPage() {
           {/* Gallery */}
           <div>
             <div
-              className="relative aspect-square overflow-hidden cursor-pointer group bg-sage/20"
+              className="relative aspect-square overflow-hidden cursor-pointer group bg-white"
               onClick={() => setLightboxOpen(true)}
             >
-              <SmartImage src={product.gallery[activeImage] ?? variant?.image ?? product.image} alt={product.name} className="h-full w-full" imgClassName="img-zoom" />
+              <SmartImage whiteBackground src={product.gallery[activeImage] ?? variant?.image ?? product.image} alt={product.name} className="h-full w-full" imgClassName="img-zoom !object-contain p-4" />
               <div className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center bg-obsidian/60 backdrop-blur text-porcelain/80 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                 <Maximize2 className="h-4 w-4" strokeWidth={1.5} />
               </div>
@@ -78,7 +78,7 @@ export function ProductDetailPage() {
                     activeImage === i ? 'border-copper ring-1 ring-copper' : 'border-champagne/20'
                   }`}
                 >
-                  <SmartImage src={img} alt={`${product.name} view ${i + 1}`} className="h-full w-full" />
+                  <SmartImage whiteBackground src={img} alt={`${product.name} view ${i + 1}`} className="h-full w-full" imgClassName="!object-contain" />
                 </button>
               ))}
             </div>

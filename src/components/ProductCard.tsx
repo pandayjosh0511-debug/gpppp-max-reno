@@ -17,11 +17,11 @@ export function ProductCard({
   const [selectedFinish, setSelectedFinish] = useState(product.finishes[0]?.name ?? '');
 
   return (
-    <div className="group card-lux !bg-sage !border-emerald/40 edge-light flex flex-col">
+    <div className="group card-lux !bg-white !border-ink/10 flex flex-col">
       {/* Image */}
-      <div className="relative aspect-[4/5] overflow-hidden bg-sage/20">
+      <div className="relative aspect-square overflow-hidden bg-white">
         <Link to={`/product/${product.slug}`}>
-          <SmartImage
+          <SmartImage whiteBackground
             src={selectedVariant(product, selectedFinish)?.image ?? product.image}
             alt={product.name}
             className="h-full w-full"
@@ -45,11 +45,11 @@ export function ProductCard({
       </div>
 
       {/* Info */}
-      <div className="p-5 flex flex-col flex-1">
+      <div className="p-5 flex flex-col flex-1 border-t border-ink/10">
         <p className="text-[0.6rem] uppercase tracking-wider-2 text-copper mb-2">{product.category}</p>
         <Link
           to={`/product/${product.slug}`}
-          className="text-sm font-medium text-porcelain hover:text-champagne transition-colors leading-snug mb-3"
+          className="text-sm font-medium text-ink hover:text-emerald transition-colors leading-snug mb-3"
         >
           {product.name}
         </Link>
@@ -71,10 +71,10 @@ export function ProductCard({
         </div>
 
         <div className="mt-auto flex flex-wrap gap-2 items-center justify-between">
-          <span className="price-display text-[1.35rem] md:text-2xl text-porcelain">{product.variants && product.price !== null ? 'From ' : ''}{formatPrice(product.price)}</span>
-          {product.variants || product.price === null ? <Link to={`/product/${product.slug}`} className="border border-emerald/60 px-3 py-2 text-[0.65rem] uppercase tracking-wider text-porcelain hover:bg-copper">Select options</Link> : <button
+          <span className="price-display text-[1.35rem] md:text-2xl text-ink">{product.variants && product.price !== null ? 'From ' : ''}{formatPrice(product.price)}</span>
+          {product.variants || product.price === null ? <Link to={`/product/${product.slug}`} className="border border-emerald/60 px-3 py-2 text-[0.65rem] uppercase tracking-wider text-emerald hover:bg-emerald hover:text-white">Select options</Link> : <button
             onClick={() => add(product.slug, selectedFinish, 1)}
-            className="flex h-10 w-10 shrink-0 items-center justify-center border border-emerald/60 text-porcelain/70 transition-all duration-300 hover:bg-copper hover:border-copper hover:text-porcelain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
+            className="flex h-10 w-10 shrink-0 items-center justify-center border border-emerald/60 text-emerald transition-all duration-300 hover:bg-emerald hover:border-emerald hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
             aria-label="Add to cart"
           >
             <Plus className="h-4 w-4" strokeWidth={1.5} />
@@ -88,8 +88,8 @@ export function ProductCard({
 export function ProductCardMinimal({ product }: { product: Product }) {
   return (
     <Link to={`/product/${product.slug}`} className="group block">
-      <div className="relative aspect-[4/5] overflow-hidden bg-sage/20 mb-4 edge-light">
-        <SmartImage src={product.image} alt={product.name} className="h-full w-full" imgClassName="img-zoom object-contain p-6" />
+      <div className="relative aspect-square overflow-hidden bg-white mb-4 edge-light">
+        <SmartImage whiteBackground src={product.image} alt={product.name} className="h-full w-full" imgClassName="img-zoom !object-contain p-4" />
         <div className="absolute inset-0 bg-gradient-to-t from-obsidian/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       </div>
       <p className="text-[0.6rem] uppercase tracking-wider-2 text-copper mb-1">{product.category}</p>
