@@ -4,9 +4,9 @@
 
 :root {
   --charcoal: #101715;
-  --forest: #123728;
-  --forest-surface: #1c4432;
-  --emerald: #28573d;
+  --forest: #0C3D25;
+  --forest-surface: #145332;
+  --emerald: #108040;
   --bronze: #b7804b;
   --bronze-light: #d0a06b;
   --ivory: #f3f0e9;
@@ -98,8 +98,8 @@
 }
 
 .floating-collection {
-  background: rgba(18, 55, 40, 0.88);
-  border: 1px solid rgba(40, 87, 61, 0.75);
+  background: rgba(12, 61, 37, 0.88);
+  border: 1px solid rgba(16, 128, 64, 0.75);
   box-shadow: 0 22px 55px -24px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(208, 160, 107, 0.12);
   backdrop-filter: blur(16px);
   scrollbar-width: none;
@@ -108,8 +108,8 @@
 .floating-collection-item:hover,
 .floating-collection-item:focus-visible,
 .floating-collection-item-active {
-  background: rgba(40, 87, 61, 0.6);
-  box-shadow: inset 0 0 0 1px rgba(40, 87, 61, 0.9);
+  background: rgba(16, 128, 64, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(16, 128, 64, 0.9);
 }
 .floating-collection-item:focus-visible {
   outline: 2px solid #d0a06b;

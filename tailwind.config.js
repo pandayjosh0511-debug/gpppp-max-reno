@@ -5,15 +5,15 @@ export default {
     extend: {
       colors: {
         obsidian: '#101715',
-        sage: '#1C4432',
-        forest: '#123728',
-        limestone: '#173025',
+        sage: '#145332',
+        forest: '#0C3D25',
+        limestone: '#103421',
         porcelain: '#F3F0E9',
         copper: '#B7804B',
         champagne: '#D0A06B',
         walnut: '#684C38',
         ink: '#101715',
-        emerald: '#28573D',
+        emerald: '#108040',
       },
       fontFamily: {
         sans: ['Manrope', 'system-ui', 'sans-serif'],
