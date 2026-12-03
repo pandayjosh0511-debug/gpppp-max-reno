@@ -82,7 +82,7 @@ export function ShopPage() {
     if (search.trim()) {
       const q = search.toLowerCase();
       result = result.filter(
-        (p) => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)
+        (p) => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || !!p.variants?.some(v => v.label.toLowerCase().includes(q))
       );
     }
 

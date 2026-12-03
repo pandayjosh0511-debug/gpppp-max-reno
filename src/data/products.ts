@@ -1,10 +1,11 @@
 import { historicalRows } from './historicalRows';
 export type Finish = { name: string; hex: string };
+export type Variant = { label: string; price: number | null; archivedPrice?: string; image: string; slug: string };
 export type Product = {
  id: string; slug: string; name: string; category: string; categorySlug: string;
  price: number | null; shortDescription: string; description: string; overview: string;
  image: string; gallery: string[]; finishes: Finish[]; features: string[];
- details: { label: string; value: string }[]; featured?: boolean;
+ details: { label: string; value: string }[]; featured?: boolean; variants?: Variant[];
 };
 // Client review catalogue. Product families cross-checked against Timmdek public range pages.
 // Prices, stock and exact supplier photography are intentionally not claimed as verified.
@@ -29,7 +30,7 @@ const archivedProducts: Product[] = historicalRows.map(([category,name,historica
  return { id: 'historic-'+(index+1),slug:'historic-'+(index+1),name,category:historicLabels[category],categorySlug:category,price,shortDescription:summary,description: name + '. ' + summary + ' Contact Reno Decks to confirm availability and final quotation.',overview:summary,image,gallery:[image],finishes:[],features:['Original catalogue listing','Availability subject to confirmation'],details:[{label:'Original shop price',value:historicalPrice},{label:'VAT',value:vatKnown?'Excluded from listed price':'Not specified in archived listing; confirm on enquiry'},{label:'Images',value:'Temporary illustrative reference'}],featured:false };
 });
 
-export const products: Product[] = [
+const individualProducts: Product[] = [
   {"id":"draft-1","slug":"timmdek-rockies-decking-aspen","name":"Timmdek Rockies Decking — Aspen","category":"Premium Decking","categorySlug":"premium-decking","price":null,"shortDescription":"Composite decking in the Aspen finish, designed for outdoor living areas.","description":"Composite decking in the Aspen finish, designed for outdoor living areas. A timber-look board for patios and garden decks. Contact Reno Decks to confirm dimensions, availability and a quotation for your project.","overview":"A timber-look board for patios and garden decks.","image":"https://www.timmdek.co.za/wp-content/uploads/2025/01/aspen-1.jpg","gallery":["https://www.timmdek.co.za/wp-content/uploads/2025/01/aspen-1.jpg"],"finishes":[{"name":"Aspen","hex":"#91867A"}],"features":["Timber-inspired finish","Project-specific quotation"],"details":[{"label":"Brand / range","value":"Timmdek — confirm exact item"},{"label":"Source","value":"https://www.timmdek.co.za/rockies-decking-range/"},{"label":"Price","value":"Quotation on request"},{"label":"Images","value":"Supplier reference photograph; actual finish may vary"}],"featured":true},
   {"id":"draft-2","slug":"timmdek-rockies-decking-cedar","name":"Timmdek Rockies Decking — Cedar","category":"Premium Decking","categorySlug":"premium-decking","price":null,"shortDescription":"Composite decking in the warm Cedar finish, designed for outdoor living areas.","description":"Composite decking in the warm Cedar finish, designed for outdoor living areas. A woodgrain finish for patios and entertainment areas. Contact Reno Decks to confirm dimensions, availability and a quotation for your project.","overview":"A woodgrain finish for patios and entertainment areas.","image":"https://www.timmdek.co.za/wp-content/uploads/2025/01/cedar.jpg","gallery":["https://www.timmdek.co.za/wp-content/uploads/2025/01/cedar.jpg"],"finishes":[{"name":"Cedar","hex":"#9B7155"}],"features":["Timber-inspired finish","Project-specific quotation"],"details":[{"label":"Brand / range","value":"Timmdek — confirm exact item"},{"label":"Source","value":"https://www.timmdek.co.za/rockies-decking-range/"},{"label":"Price","value":"Quotation on request"},{"label":"Images","value":"Supplier reference photograph; actual finish may vary"}],"featured":true},
   {"id":"draft-3","slug":"timmdek-rockies-decking-charcoal","name":"Timmdek Rockies Decking — Charcoal","category":"Premium Decking","categorySlug":"premium-decking","price":null,"shortDescription":"Composite decking in the dark Charcoal finish, designed for outdoor living areas.","description":"Composite decking in the dark Charcoal finish, designed for outdoor living areas. A contemporary dark finish for garden decks and patios. Contact Reno Decks to confirm dimensions, availability and a quotation for your project.","overview":"A contemporary dark finish for garden decks and patios.","image":"https://www.timmdek.co.za/wp-content/uploads/2025/01/charcoal.jpg","gallery":["https://www.timmdek.co.za/wp-content/uploads/2025/01/charcoal.jpg"],"finishes":[{"name":"Charcoal","hex":"#42474A"}],"features":["Timber-inspired finish","Project-specific quotation"],"details":[{"label":"Brand / range","value":"Timmdek — confirm exact item"},{"label":"Source","value":"https://www.timmdek.co.za/rockies-decking-range/"},{"label":"Price","value":"Quotation on request"},{"label":"Images","value":"Supplier reference photograph; actual finish may vary"}],"featured":false},
@@ -52,6 +53,26 @@ export const products: Product[] = [
   ...archivedProducts,
 ]
 
+const familyRules: [RegExp,string][] = [
+ [/Stainless Steel Decking Screws/i,'Stainless Steel Decking Screws'], [/^Garapa Decking Slats/i,'Garapa Decking Slats'], [/^Garapa Decking/i,'Garapa Timber Decking'], [/Red Grandis/i,'Red Grandis Decking Slats'], [/Marine Ply/i,'Marine Plywood'], [/Pine Ply/i,'Pine Plywood C+C'], [/Hardboard/i,'Standard Hardboard'], [/shutterply/i,'Shutterply UT C+C York'], [/Deck Degrayer/i,'Deck Degrayer'], [/LOBA DeckOil/i,'LOBA DeckOil Transparent'], [/Structural Garapa/i,'Structural Garapa AD'], [/Pine Laminated Beam/i,'Pine Laminated Beam Azure TRT'], [/Timmdek Rockies Decking/i,'Timmdek Rockies Decking']
+];
+const groups = new Map<string, Product[]>();
+for (const item of individualProducts) {
+ const family = familyRules.find(([pattern]) => pattern.test(item.name))?.[1] ?? item.name;
+ groups.set(family, [...(groups.get(family) ?? []), item]);
+}
+export const products: Product[] = Array.from(groups, ([name, items]) => {
+ const first = items[0];
+ if (items.length === 1) return first;
+ const colour = name === 'Timmdek Rockies Decking';
+ const variants = items.map(item => ({label: colour ? item.finishes[0].name : item.name, price: item.price, archivedPrice: item.details.find(d => d.label === 'Original shop price')?.value, image: item.image, slug: item.slug}));
+ const prices = variants.flatMap(v => v.price === null ? [] : [v.price]);
+ return {...first, name, variants, price: prices.length ? Math.min(...prices) : null, description: 'Choose your preferred ' + (colour ? 'finish' : 'size or configuration') + ' for ' + name + '. Contact Reno Decks to confirm availability and final quotation.', shortDescription: name + ' — choose your preferred configuration.', overview: name + ' available in the listed configurations.', gallery: [...new Set(items.flatMap(item => item.gallery))], finishes: colour ? items.flatMap(item => item.finishes) : [], details: first.details.filter(d => d.label !== 'Original shop price') };
+});
+export function selectedVariant(product: Product, selection: string): Variant | undefined { return product.variants?.find(v => v.label === selection) ?? product.variants?.[0]; }
+export function selectionPrice(product: Product, selection: string): number | null { const variant = selectedVariant(product, selection); return variant ? variant.price : product.price; }
+export function selectionLabel(product: Product): string { return product.variants?.[0]?.label ?? product.finishes[0]?.name ?? ''; }
+export function selectionDisplay(product: Product, selection: string): string | undefined { return selectedVariant(product, selection)?.archivedPrice; }
 export const categories = [
   { name: "Timber decking", slug: "decking", image: "https://images.unsplash.com/photo-1516594762805-9a87a90b9ca6?auto=format&fit=crop&w=1200&q=80" },
   { name: "Decking slats", slug: "slats", image: "https://images.unsplash.com/photo-1466637574441-749b8f19452f?auto=format&fit=crop&w=1200&q=80" },
@@ -68,5 +89,5 @@ export const categories = [
   { name: "Accessories", slug: 'accessories', image: products.find(p => p.slug === 'decking-starter-clips')!.image },
 ];
 export const allFinishes: string[] = Array.from(new Set(products.flatMap(p => p.finishes.map(f => f.name)))).sort();
-export function getProduct(slug: string): Product | undefined { return products.find(p => p.slug === slug); }
+export function getProduct(slug: string): Product | undefined { return products.find(p => p.slug === slug || p.variants?.some(v => v.slug === slug)); }
 export function getRelatedProducts(slug: string, limit = 4): Product[] { const p = getProduct(slug); return p ? products.filter(x => x.slug !== slug && x.categorySlug === p.categorySlug).slice(0, limit) : []; }

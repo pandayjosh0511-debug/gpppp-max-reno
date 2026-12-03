@@ -70,8 +70,8 @@ export function ProductCard({
         </div>
 
         <div className="mt-auto flex items-center justify-between">
-          <span className="price-display text-[1.35rem] md:text-2xl text-porcelain">{formatPrice(product.price)}</span>
-          {product.price === null ? <Link to="/contact" className="border border-emerald/60 px-3 py-2 text-[0.65rem] uppercase tracking-wider text-porcelain hover:bg-copper">Enquire</Link> : <button
+          <span className="price-display text-[1.35rem] md:text-2xl text-porcelain">{product.variants && product.price !== null ? 'From ' : ''}{formatPrice(product.price)}</span>
+          {product.variants || product.price === null ? <Link to={`/product/${product.slug}`} className="border border-emerald/60 px-3 py-2 text-[0.65rem] uppercase tracking-wider text-porcelain hover:bg-copper">Select options</Link> : <button
             onClick={() => add(product.slug, selectedFinish, 1)}
             className="flex h-10 w-10 shrink-0 items-center justify-center border border-emerald/60 text-porcelain/70 transition-all duration-300 hover:bg-copper hover:border-copper hover:text-porcelain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
             aria-label="Add to cart"

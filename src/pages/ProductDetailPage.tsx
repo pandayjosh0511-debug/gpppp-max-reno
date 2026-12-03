@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Plus, Minus, Check, ArrowRight, ArrowLeft, Eye, Maximize2 } from 'lucide-react';
-import { getProduct, getRelatedProducts } from '@/data/products';
+import { getProduct, getRelatedProducts, selectionLabel, selectionPrice, selectionDisplay, selectedVariant } from '@/data/products';
 import { useCart, formatPrice } from '@/context/CartContext';
 import { ProductCardMinimal } from '@/components/ProductCard';
 import { Lightbox } from '@/components/Lightbox';
@@ -14,11 +14,13 @@ export function ProductDetailPage() {
   const related = slug ? getRelatedProducts(slug, 4) : [];
   const { add } = useCart();
 
-  const [finish, setFinish] = useState(product?.finishes[0]?.name ?? '');
+  const [finish, setFinish] = useState(product ? selectionLabel(product) : '');
   const [quantity, setQuantity] = useState(1);
   const [activeImage, setActiveImage] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [added, setAdded] = useState(false);
+
+  useEffect(() => { if (product) { setFinish(selectionLabel(product)); setActiveImage(0); setQuantity(1); setAdded(false); } }, [product]);
 
   if (!product) {
     return (
@@ -33,6 +35,8 @@ export function ProductDetailPage() {
     );
   }
 
+  const variant = selectedVariant(product, finish);
+  const price = selectionPrice(product, finish);
   const handleAdd = () => {
     add(product.slug, finish, quantity);
     setAdded(true);
@@ -59,7 +63,7 @@ export function ProductDetailPage() {
               className="relative aspect-square overflow-hidden cursor-pointer group bg-sage/20"
               onClick={() => setLightboxOpen(true)}
             >
-              <SmartImage src={product.gallery[activeImage]} alt={product.name} className="h-full w-full" imgClassName="img-zoom" />
+              <SmartImage src={product.gallery[activeImage] ?? variant?.image ?? product.image} alt={product.name} className="h-full w-full" imgClassName="img-zoom" />
               <div className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center bg-obsidian/60 backdrop-blur text-porcelain/80 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                 <Maximize2 className="h-4 w-4" strokeWidth={1.5} />
               </div>
@@ -85,8 +89,10 @@ export function ProductDetailPage() {
             <h1 className="heading-serif text-4xl md:text-5xl text-porcelain mb-6">{product.name}</h1>
             <p className="text-base text-porcelain/70 leading-relaxed mb-8">{product.description}</p>
 
-            <p className="price-display mb-8 text-3xl text-champagne md:text-4xl">{formatPrice(product.price)}</p>
+            <p className="price-display mb-8 text-3xl text-champagne md:text-4xl">{selectionDisplay(product, finish) ?? formatPrice(price)}</p>
 
+            {/* Variant selector */}
+            {product.variants && !product.finishes.length && <div className="mb-6"><label className="block text-xs uppercase mb-3">Size / configuration</label><select className="input-lux text-ink bg-white" value={finish} onChange={e => setFinish(e.target.value)}>{product.variants.map(v => <option key={v.slug} value={v.label}>{v.label}</option>)}</select></div>}
             {/* Finishes */}
             <div className="mb-8">
               <p className="text-[0.6rem] uppercase tracking-wider-2 text-porcelain/50 mb-3">
@@ -96,7 +102,7 @@ export function ProductDetailPage() {
                 {product.finishes.map((f) => (
                   <button
                     key={f.name}
-                    onClick={() => setFinish(f.name)}
+                    onClick={() => { setFinish(f.name); const i = product.gallery.indexOf(selectedVariant(product, f.name)?.image ?? product.image); setActiveImage(Math.max(0,i)); }}
                     className={`flex items-center gap-2 border px-4 py-2.5 transition-all duration-300 ${
                       finish === f.name ? 'border-copper bg-copper/10' : 'border-porcelain/20'
                     }`}
@@ -132,7 +138,7 @@ export function ProductDetailPage() {
 
             {/* Actions */}
             <div className="flex flex-col sm:flex-row gap-3 mb-12">
-              {product.price === null ? <Link to="/contact" className="btn-primary flex-1 justify-center">Request a Price</Link> : <button onClick={handleAdd} className="btn-primary flex-1">
+              {<button onClick={handleAdd} className="btn-primary flex-1">
                 {added ? (
                   <>
                     <Check className="h-4 w-4" strokeWidth={2} /> Added to Cart

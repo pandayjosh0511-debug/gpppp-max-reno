@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { X, Plus, Minus, ArrowRight, Check } from 'lucide-react';
-import type { Product } from '@/data/products';
+import { selectionLabel, selectionPrice, selectionDisplay, selectedVariant, type Product } from '@/data/products';
 import { useCart, formatPrice } from '@/context/CartContext';
 import { SmartImage } from '@/components/SmartImage';
 
@@ -19,7 +19,7 @@ export function QuickView({
 
   useEffect(() => {
     if (product) {
-      setFinish(product.finishes[0]?.name ?? '');
+      setFinish(selectionLabel(product));
       setQuantity(1);
       setAdded(false);
     }
@@ -41,6 +41,8 @@ export function QuickView({
 
   if (!product) return null;
 
+  const variant = selectedVariant(product, finish);
+  const price = selectionPrice(product, finish);
   const handleAdd = () => {
     add(product.slug, finish, quantity);
     setAdded(true);
@@ -62,7 +64,7 @@ export function QuickView({
         <div className="grid md:grid-cols-2 gap-0">
           {/* Image */}
           <div className="relative aspect-square md:aspect-auto bg-sage/20">
-            <SmartImage src={product.image} alt={product.name} className="h-full w-full" />
+            <SmartImage src={variant?.image ?? product.image} alt={product.name} className="h-full w-full" />
           </div>
 
           {/* Details */}
@@ -71,8 +73,10 @@ export function QuickView({
             <h2 className="heading-serif text-3xl md:text-4xl text-ink mb-4">{product.name}</h2>
             <p className="text-sm text-ink/70 leading-relaxed mb-6">{product.shortDescription}</p>
 
-            <p className="price-display mb-6 text-3xl text-ink">{formatPrice(product.price)}</p>
+            <p className="price-display mb-6 text-3xl text-ink">{selectionDisplay(product, finish) ?? formatPrice(price)}</p>
 
+            {/* Variant selector */}
+            {product.variants && !product.finishes.length && <div className="mb-6"><label className="block text-xs uppercase mb-3">Size / configuration</label><select className="input-lux text-ink bg-white" value={finish} onChange={e => setFinish(e.target.value)}>{product.variants.map(v => <option key={v.slug} value={v.label}>{v.label}</option>)}</select></div>}
             {/* Finishes */}
             <div className="mb-6">
               <p className="text-[0.6rem] uppercase tracking-wider-2 text-ink/50 mb-3">Finish</p>
@@ -116,7 +120,7 @@ export function QuickView({
 
             {/* Actions */}
             <div className="flex flex-col gap-3 mt-auto">
-              {product.price === null ? <Link to="/contact" onClick={onClose} className="btn-primary w-full justify-center">Request a Price</Link> : <button onClick={handleAdd} className="btn-primary w-full">
+              {<button onClick={handleAdd} className="btn-primary w-full">
                 {added ? (
                   <>
                     <Check className="h-4 w-4" strokeWidth={2} /> Added to Cart

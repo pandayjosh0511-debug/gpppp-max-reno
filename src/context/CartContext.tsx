@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from 'react';
-import { getProduct } from '@/data/products';
+import { getProduct, selectedVariant, selectionLabel, selectionPrice } from '@/data/products';
 
 export type CartLine = {
   productId: string;
@@ -27,7 +27,7 @@ type CartContextType = {
 
 const CartContext = createContext<CartContextType | null>(null);
 
-const STORAGE_KEY = 'reno-decks-cart';
+const STORAGE_KEY = 'reno-decks-cart-v2';
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>([]);
@@ -39,7 +39,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored) as CartLine[];
-        setLines(parsed.filter((line) => getProduct(line.slug)?.price !== null && getProduct(line.slug)?.price !== undefined));
+        setLines(parsed.filter(line => !!getProduct(line.slug)));
       }
     } catch {
       // ignore
@@ -56,7 +56,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const add = useCallback((slug: string, finish: string, quantity = 1) => {
     const product = getProduct(slug);
-    if (!product || product.price === null) return;
+    if (!product) return;
+    finish = finish || selectionLabel(product);
+    const variant = selectedVariant(product, finish);
+    if (product.variants && !product.variants.some(v => v.label === finish)) return;
     setLines((prev) => {
       const existing = prev.find((l) => l.slug === slug && l.finish === finish);
       if (existing) {
@@ -72,8 +75,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
           name: product.name,
           finish,
           quantity,
-          price: product.price,
-          image: product.image,
+          price: selectionPrice(product, finish),
+          image: variant?.image ?? product.image,
         },
       ];
     });
