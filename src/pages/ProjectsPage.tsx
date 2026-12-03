@@ -6,7 +6,7 @@ import { PageHero } from '@/components/PageHero';
 import { Reveal } from '@/components/Reveal';
 import { SmartImage } from '@/components/SmartImage';
 
-const heroImg = 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1920&q=80';
+const heroImg = projects[0].image;
 
 const gridLayouts = [
   'md:col-span-8 aspect-[16/10]',
@@ -34,7 +34,7 @@ export function ProjectsPage() {
             <span className="font-serif italic font-light text-champagne normal-case tracking-normal"> reimagined.</span>
           </>
         }
-        description="Illustrative concept projects exploring the potential of our materials in architectural settings."
+        description="Explore completed commercial and residential projects from the RenoDecks portfolio."
         image={heroImg}
       />
 
@@ -69,7 +69,7 @@ export function ProjectsPage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/20 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
                     <p className="text-[0.6rem] uppercase tracking-wider-2 text-champagne mb-2">
-                      {project.category} — Concept
+                      {project.category}
                     </p>
                     <h3 className="text-xl md:text-2xl font-sans font-light text-porcelain mb-2">{project.title}</h3>
                     <span className="inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-wider-2 text-champagne opacity-0 group-hover:opacity-100 transition-opacity duration-500">
