@@ -38,7 +38,7 @@ export function ProjectDetailPage() {
           <Link to="/projects" className="inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-wider-2 text-porcelain/60 hover:text-champagne transition-colors mb-6">
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} /> All Projects
           </Link>
-          <p className="eyebrow text-champagne mb-4">{project.category} — Concept</p>
+          <p className="eyebrow text-champagne mb-4">{project.category}</p>
           <h1 className="heading-arch text-4xl md:text-6xl lg:text-7xl text-porcelain reveal-up delay-200">
             {project.title}
           </h1>
@@ -49,14 +49,11 @@ export function ProjectDetailPage() {
       <section className="bg-porcelain py-24 md:py-32">
         <div className="container-lux grid md:grid-cols-[1fr_2fr] gap-12">
           <Reveal>
-            <p className="eyebrow mb-4">The Concept</p>
+            <p className="eyebrow mb-4">The Project</p>
             <h2 className="heading-arch text-3xl text-ink">{project.shortDescription}</h2>
           </Reveal>
           <Reveal delay="reveal-delay-1">
             <p className="text-base md:text-lg text-ink/70 leading-relaxed">{project.description}</p>
-            <p className="text-xs text-ink/40 mt-6">
-              Illustrative demonstration concept. Not a claim of a completed Reno Decks project.
-            </p>
           </Reveal>
         </div>
       </section>
@@ -104,7 +101,7 @@ export function ProjectDetailPage() {
         <section className="bg-porcelain py-24 md:py-32">
           <div className="container-lux">
             <Reveal className="flex items-end justify-between mb-12 flex-wrap gap-4">
-              <h2 className="heading-arch text-3xl md:text-4xl text-ink">Related Concepts</h2>
+              <h2 className="heading-arch text-3xl md:text-4xl text-ink">Related Projects</h2>
               <Link to="/projects" className="btn-ghost">
                 All Projects <ArrowRight className="h-4 w-4 arrow-anim" strokeWidth={1.5} />
               </Link>
@@ -133,7 +130,7 @@ export function ProjectDetailPage() {
         title={
           <>
             Inspired by
-            <span className="font-serif italic font-light text-champagne normal-case tracking-normal"> this concept?</span>
+            <span className="font-serif italic font-light text-champagne normal-case tracking-normal"> this project?</span>
           </>
         }
         image={project.gallery[1] ?? project.image}
