@@ -1,3 +1,4 @@
+import { SmartImage } from '@/components/SmartImage';
 import { Link } from 'react-router-dom';
 import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight } from 'lucide-react';
 import { useCart, formatPrice } from '@/context/CartContext';
@@ -53,7 +54,7 @@ export function CartDrawer() {
                 <li key={`${line.slug}-${line.finish}`} className="flex gap-4">
                   <Link to={`/product/${line.slug}`} onClick={close} className="shrink-0">
                     <div className="h-24 w-24 overflow-hidden bg-sage/20 border border-ink/10">
-                      <img src={line.image} alt={line.name} className="h-full w-full object-cover" />
+                      <SmartImage src={line.image} alt={line.name} className="h-full w-full" imgClassName="!object-contain" />
                     </div>
                   </Link>
                   <div className="flex-1 min-w-0">

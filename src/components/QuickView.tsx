@@ -80,7 +80,7 @@ export function QuickView({
             {product.categorySlug === 'laminated-beams' && <BeamSelectors product={product} selection={finish} onChange={setFinish} />}
             {product.categorySlug !== 'laminated-beams' && product.variants && !product.finishes.length && <div className="mb-6"><label className="block text-xs uppercase mb-3">Size / configuration</label><select className="input-lux text-ink bg-white" value={finish} onChange={e => setFinish(e.target.value)}>{product.variants.map(v => <option key={v.slug} value={v.label}>{v.label}</option>)}</select></div>}
             {/* Finishes */}
-            <div className="mb-6">
+            <div className={product.finishes.length ? "mb-6" : "hidden"}>
               <p className="text-[0.6rem] uppercase tracking-wider-2 text-ink/50 mb-3">Finish</p>
               <div className="flex flex-wrap items-center gap-2">
                 {product.finishes.map((f) => (

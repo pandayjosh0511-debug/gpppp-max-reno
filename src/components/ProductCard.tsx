@@ -25,7 +25,7 @@ export function ProductCard({
             src={selectedVariant(product, selectedFinish)?.image ?? product.image}
             alt={product.name}
             className="h-full w-full"
-            imgClassName="img-zoom object-contain p-6"
+            imgClassName="img-zoom !object-contain p-4"
           />
         </Link>
         {/* Quick view button */}
@@ -70,7 +70,7 @@ export function ProductCard({
           ))}
         </div>
 
-        <div className="mt-auto flex items-center justify-between">
+        <div className="mt-auto flex flex-wrap gap-2 items-center justify-between">
           <span className="price-display text-[1.35rem] md:text-2xl text-porcelain">{product.variants && product.price !== null ? 'From ' : ''}{formatPrice(product.price)}</span>
           {product.variants || product.price === null ? <Link to={`/product/${product.slug}`} className="border border-emerald/60 px-3 py-2 text-[0.65rem] uppercase tracking-wider text-porcelain hover:bg-copper">Select options</Link> : <button
             onClick={() => add(product.slug, selectedFinish, 1)}

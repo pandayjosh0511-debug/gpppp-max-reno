@@ -69,7 +69,7 @@ export function ProductDetailPage() {
                 <Maximize2 className="h-4 w-4" strokeWidth={1.5} />
               </div>
             </div>
-            <div className="flex gap-3 mt-4">
+            <div className="flex flex-wrap gap-3 mt-4">
               {product.gallery.map((img, i) => (
                 <button
                   key={i}
@@ -177,7 +177,7 @@ export function ProductDetailPage() {
       <section className="bg-porcelain py-20 md:py-24">
         <div className="container-lux">
           <Reveal>
-            <p className="eyebrow mb-4">Illustrative Details</p>
+            <p className="eyebrow mb-4">Product Details</p>
             <h2 className="heading-arch text-3xl md:text-4xl text-ink mb-12">Technical Specifications</h2>
           </Reveal>
           <Reveal delay="reveal-delay-1">
@@ -189,14 +189,14 @@ export function ProductDetailPage() {
                 </div>
               ))}
             </div>
-            <p className="text-xs text-ink/50 mt-6">Collection references only. Confirm exact technical specifications, stock, prices and image rights with Max before publication.</p>
+            <p className="text-xs text-ink/50 mt-6">Please confirm specifications, availability and current pricing when requesting a quotation.</p>
           </Reveal>
         </div>
       </section>
 
       {/* Related products */}
       {related.length > 0 && (
-        <section className="bg-limestone py-20 md:py-24">
+        <section className="bg-porcelain py-20 md:py-24">
           <div className="container-lux">
             <Reveal className="flex items-end justify-between mb-12 flex-wrap gap-4">
               <h2 className="heading-arch text-3xl md:text-4xl text-ink">Related Products</h2>

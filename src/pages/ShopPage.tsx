@@ -108,7 +108,7 @@ export function ShopPage() {
     priceRange !== 'all' ||
     search.trim() !== '';
 
-  const FilterContent = () => (
+  const filterContent = (
     <div className="space-y-8">
       {/* Search */}
       <div>
@@ -247,7 +247,7 @@ export function ShopPage() {
             {/* Desktop filters */}
             <aside className="hidden lg:block">
               <div className="sticky top-28">
-                <FilterContent />
+                {filterContent}
               </div>
             </aside>
 
@@ -286,7 +286,7 @@ export function ShopPage() {
                 <X className="h-5 w-5" strokeWidth={1.5} />
               </button>
             </div>
-            <FilterContent />
+            {filterContent}
           </div>
         </div>
       )}

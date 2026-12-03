@@ -31,21 +31,22 @@ const CartContext = createContext<CartContextType | null>(null);
 const STORAGE_KEY = 'reno-decks-cart-v2';
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [lines, setLines] = useState<CartLine[]>([]);
+  const [lines, setLines] = useState<CartLine[]>(() => {
+    try {
+      const parsed: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
+      if (!Array.isArray(parsed)) return [];
+      return parsed.flatMap(line => {
+        if (!line || typeof line.slug !== 'string' || !Number.isFinite(line.quantity) || line.quantity < 1) return [];
+        const product = getProduct(line.slug);
+        if (!product || (product.variants && !product.variants.some(v => v.label === line.finish))) return [];
+        const finish = line.finish || selectionLabel(product);
+        return [{ productId: product.id, slug: product.slug, name: product.name, finish, quantity: Math.floor(line.quantity), price: selectionPrice(product,finish), archivedPrice: selectionDisplay(product,finish), image: selectedVariant(product,finish)?.image ?? product.image }];
+      });
+    } catch { return []; }
+  });
   const [isOpen, setIsOpen] = useState(false);
   const [lastAdded, setLastAdded] = useState(0);
 
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        const parsed = JSON.parse(stored) as CartLine[];
-        setLines(parsed.filter(line => !!getProduct(line.slug)).map(line => { const product = getProduct(line.slug)!; return {...line, price: selectionPrice(product,line.finish), archivedPrice: selectionDisplay(product,line.finish)}; }));
-      }
-    } catch {
-      // ignore
-    }
-  }, []);
 
   useEffect(() => {
     try {
@@ -57,7 +58,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const add = useCallback((slug: string, finish: string, quantity = 1) => {
     const product = getProduct(slug);
-    if (!product) return;
+    if (!product || !Number.isFinite(quantity) || quantity < 1) return;
+    slug = product.slug;
+    quantity = Math.floor(quantity);
     finish = finish || selectionLabel(product);
     const variant = selectedVariant(product, finish);
     if (product.variants && !product.variants.some(v => v.label === finish)) return;

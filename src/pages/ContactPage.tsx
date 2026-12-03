@@ -103,14 +103,14 @@ export function ContactPage() {
                 <Phone className="h-5 w-5 text-copper" strokeWidth={1.5} />
                 <div>
                   <p className="text-[0.6rem] uppercase tracking-wider-2 text-ink/50">Phone</p>
-                  <p className="text-sm text-ink/80">+27 82 495 1628</p>
+                  <a href="tel:+27824951628" className="text-sm text-ink/80 hover:text-emerald">+27 82 495 1628</a>
                 </div>
               </div>
               <div className="flex items-center gap-4">
                 <Mail className="h-5 w-5 text-copper" strokeWidth={1.5} />
                 <div>
                   <p className="text-[0.6rem] uppercase tracking-wider-2 text-ink/50">Email</p>
-                  <p className="text-sm text-ink/80">info@renodecks.co.za</p>
+                  <a href="mailto:info@renodecks.co.za" className="text-sm text-ink/80 hover:text-emerald">info@renodecks.co.za</a>
                 </div>
               </div>
               <div className="flex items-center gap-4">
@@ -129,7 +129,7 @@ export function ContactPage() {
 
           {/* Right — form */}
           <Reveal delay="reveal-delay-2">
-            <div className="bg-limestone p-8 md:p-10 border border-ink/10">
+            <div className="bg-white p-8 md:p-10 border border-ink/10">
               {submitted ? (
                 <div className="flex flex-col items-center justify-center py-16 text-center">
                   <div className="flex h-16 w-16 items-center justify-center border border-copper rounded-full mb-6">

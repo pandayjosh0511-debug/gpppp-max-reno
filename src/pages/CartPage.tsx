@@ -1,3 +1,4 @@
+import { SmartImage } from '@/components/SmartImage';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, Minus, Trash2, ArrowRight, ArrowLeft, X, Info } from 'lucide-react';
@@ -48,11 +49,11 @@ export function CartPage() {
                 {lines.map((line) => (
                   <div
                     key={`${line.slug}-${line.finish}`}
-                    className="flex gap-6 py-6 border-b border-ink/10"
+                    className="flex gap-3 sm:gap-6 py-6 border-b border-ink/10"
                   >
                     <Link to={`/product/${line.slug}`} className="shrink-0">
                       <div className="h-28 w-28 md:h-32 md:w-32 overflow-hidden bg-sage/20 border border-ink/10">
-                        <img src={line.image} alt={line.name} className="h-full w-full object-cover" />
+                        <SmartImage src={line.image} alt={line.name} className="h-full w-full" imgClassName="!object-contain" />
                       </div>
                     </Link>
                     <div className="flex-1 min-w-0 flex flex-col">
@@ -76,7 +77,7 @@ export function CartPage() {
                           <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                         </button>
                       </div>
-                      <div className="flex items-end justify-between mt-auto pt-4">
+                      <div className="flex flex-wrap gap-3 items-end justify-between mt-auto pt-4">
                         <div className="flex items-center border border-ink/15">
                           <button
                             onClick={() => updateQuantity(line.slug, line.finish, line.quantity - 1)}
@@ -94,7 +95,7 @@ export function CartPage() {
                             <Plus className="h-3.5 w-3.5" strokeWidth={2} />
                           </button>
                         </div>
-                        <span className="price-display text-xl text-ink">
+                        <span className="price-display text-sm sm:text-lg text-ink">
                           {line.price !== null ? formatPrice(line.price * line.quantity) : (line.archivedPrice ? line.archivedPrice + ' / unit; VAT to confirm' : 'Price on Request')}
                         </span>
                       </div>
@@ -113,7 +114,7 @@ export function CartPage() {
 
             {/* Summary */}
             <div className="lg:sticky lg:top-28 h-fit">
-              <div className="bg-limestone p-8 border border-ink/10">
+              <div className="bg-white p-8 border border-ink/10">
                 <h2 className="text-[0.7rem] uppercase tracking-wider-2 font-medium mb-6">Order Summary</h2>
 
                 <div className="space-y-3 mb-6 pb-6 border-b border-ink/10">
@@ -182,7 +183,7 @@ export function CartPage() {
                   >
                     <div className="flex items-center gap-4 min-w-0">
                       <div className="h-14 w-14 shrink-0 overflow-hidden bg-sage/20 border border-ink/10">
-                        <img src={line.image} alt={line.name} className="h-full w-full object-cover" />
+                        <SmartImage src={line.image} alt={line.name} className="h-full w-full" imgClassName="!object-contain" />
                       </div>
                       <div className="min-w-0">
                         <p className="text-sm font-medium text-ink truncate">{line.name}</p>
@@ -191,7 +192,7 @@ export function CartPage() {
                         </p>
                       </div>
                     </div>
-                    <span className="text-sm text-ink shrink-0">
+                    <span className="text-xs text-ink text-right max-w-[42%]">
                       {line.price !== null ? formatPrice(line.price * line.quantity) : (line.archivedPrice ? line.archivedPrice + ' / unit' : 'On Request')}
                     </span>
                   </div>
