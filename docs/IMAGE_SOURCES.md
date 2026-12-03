@@ -10,3 +10,5 @@ Replace illustrative lifestyle imagery with the original job photographs or dire
 
 ## Original RenoDecks uploads
 Matched local catalogue images to Alps/Andes decking, Rockies Aspen/Cedar, 2D/3D cladding, Rockies trim, Andes baluster, Garapa decking and laminated beams. Remaining unmatched images retain existing references. Accessories and oils stay deferred. No project photos identified by filename in this batch.
+
+Remaining original uploads assigned: Rockies charcoal, teak and walnut; Elitebeam four profile images and five finish images; treated pine and gumpole; decking, timber, pergola and trimboard collection backgrounds. Filename-based mapping; browser visual verification pending.

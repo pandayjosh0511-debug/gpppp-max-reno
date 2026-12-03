@@ -94,7 +94,7 @@ export function ProductDetailPage() {
 
             {/* Variant selector */}
             {product.categorySlug === 'laminated-beams' && <BeamSelectors product={product} selection={finish} onChange={setFinish} />}
-            {product.categorySlug !== 'laminated-beams' && product.variants && !product.finishes.length && <div className="mb-6"><label className="block text-xs uppercase mb-3">Size / configuration</label><select className="input-lux text-ink bg-white" value={finish} onChange={e => setFinish(e.target.value)}>{product.variants.map(v => <option key={v.slug} value={v.label}>{v.label}</option>)}</select></div>}
+            {product.categorySlug !== 'laminated-beams' && product.variants && !product.finishes.length && <div className="mb-6"><label className="block text-xs uppercase mb-3">Size / configuration</label><select className="input-lux text-ink bg-white" value={finish} onChange={e => { setFinish(e.target.value); const i = product.gallery.indexOf(selectedVariant(product, e.target.value)?.image ?? product.image); setActiveImage(Math.max(0,i)); }}>{product.variants.map(v => <option key={v.slug} value={v.label}>{v.label}</option>)}</select></div>}
             {/* Finishes */}
             <div className="mb-8">
               <p className="text-[0.6rem] uppercase tracking-wider-2 text-porcelain/50 mb-3">
