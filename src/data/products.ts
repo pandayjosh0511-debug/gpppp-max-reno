@@ -15,7 +15,8 @@ const historicLabels: Record<string,string> = {"decking":"Timber decking","slats
 const historicImage: Record<string,string> = {"decking":"historic-decking","slats":"historic-slats","boards":"historic-boards","oils":"historic-oils","substructure":"historic-substructure","laminated-beams":"historic-laminated-beams"};
 const archivedProducts: Product[] = historicalRows.flatMap(([category,name,historicalPrice],index): Product[] => {
  if (category === 'oils') return [];
- const image = '/images/catalogue/' + historicImage[category] + '.svg';
+ const photo = /screws/i.test(name) ? 'https://www.schroevenxl.nl/media/catalog/product/cache/73db33e49707961bad315f208f5eb460/v/l/vlonderschroeven_rvs_c1_410_-_fastar_hq_6.jpg' : /Marine Ply/i.test(name) ? 'https://www.woodsheets.com/media/catalog/product/m/a/marine-plywood.jpg' : /Pine Ply|shutterply/i.test(name) ? 'https://www.chamberlains.co.za/media/catalog/product/cache/b71d7fc830cb91546663d85a5c7c2cde/1/0/1024261_6ad7.jpg' : category === 'laminated-beams' ? 'https://www.canterburytimbers.com.au/cdn/shop/files/hyne-glulam-beam-130x65-h2-gl15-c.png?v=1760064666&width=1100' : category === 'decking' ? 'https://buildmate.co.za/media/catalog/product/cache/9bcb4e9b9ae7ff7e56d00c90a4e0ca1b/a/p/api-v1.1-file-public_files-pim-assets-f9-73-a4-63-63a473f9ea58e20001a27d35-images-36-0e-7e-68-687e0e36777134bb25938eb5-GRD9019_Garapa-Decking-90x19mm_3.jpg' : category === 'slats' ? 'https://images.squarespace-cdn.com/content/v1/581519c95016e1b9d2df03ff/1618257945828-AFROL9ZGFJ29DYWUV3JI/garapa-29.jpg' : category === 'substructure' ? 'https://numill.co.za/wp-content/plugins/phastpress/phast.php/c2VydmljZT1pbWFnZXMmc3JjPWh0dHBzJTNBJTJGJTJGbnVtaWxsLmNvLnphJTJGd3AtY29udGVudCUyRnVwbG9hZHMlMkYyMDI0JTJGMTAlMkZIYXJkd29vZHMtMS5qcGVnJmNhY2hlTWFya2VyPTE3MzIwMjQ3MjMtMjUyODgzJnRva2VuPWU5MTk5MGIyMWUwM2FlZTU.q.jpeg' : undefined;
+ const image = photo ?? '/images/catalogue/' + historicImage[category] + '.svg';
  const amount = Number(historicalPrice.replace(/[^0-9.]/g, ''));
  const vatKnown = /ex VAT/i.test(historicalPrice);
  const price = vatKnown && Number.isFinite(amount) && amount > 0 ? amount : null;
@@ -28,7 +29,7 @@ const archivedProducts: Product[] = historicalRows.flatMap(([category,name,histo
   'laminated-beams': 'Laminated pine beam in the listed dimensions. Confirm treatment, grade and engineering requirements before installation.'
  };
  const summary = /screws/i.test(name) ? 'Stainless steel decking screws in the listed size.' : descriptions[category];
- return [{ id: 'historic-'+(index+1),slug:'historic-'+(index+1),name,category:historicLabels[category],categorySlug:category,price,shortDescription:summary,description: name + '. ' + summary + ' Contact Reno Decks to confirm availability and final quotation.',overview:summary,image,gallery:[image],finishes:[],features:['Original catalogue listing','Availability subject to confirmation'],details:[{label:'Original shop price',value:historicalPrice},{label:'VAT',value:vatKnown?'Excluded from listed price':'Not specified in archived listing; confirm on enquiry'},{label:'Images',value:'Temporary illustrative reference'}],featured:false }];
+ return [{ id: 'historic-'+(index+1),slug:'historic-'+(index+1),name,category:historicLabels[category],categorySlug:category,price,shortDescription:summary,description: name + '. ' + summary + ' Contact Reno Decks to confirm availability and final quotation.',overview:summary,image,gallery:[image],finishes:[],features:['Original catalogue listing','Availability subject to confirmation'],details:[{label:'Original shop price',value:historicalPrice},{label:'VAT',value:vatKnown?'Excluded from listed price':'Not specified in archived listing; confirm on enquiry'},{label:'Images',value:photo?'Generic supplier reference photograph; exact appearance and dimensions may vary':'Temporary illustrative reference'}],featured:false }];
 });
 
 const individualProducts: Product[] = [
@@ -75,11 +76,11 @@ export function selectionPrice(product: Product, selection: string): number | nu
 export function selectionLabel(product: Product): string { return product.variants?.[0]?.label ?? product.finishes[0]?.name ?? ''; }
 export function selectionDisplay(product: Product, selection: string): string | undefined { return selectedVariant(product, selection)?.archivedPrice ?? (!product.variants ? product.details.find(d => d.label === 'Original shop price')?.value : undefined); }
 export const categories = [
-  { name: "Timber decking", slug: "decking", image: "https://images.unsplash.com/photo-1516594762805-9a87a90b9ca6?auto=format&fit=crop&w=1200&q=80" },
-  { name: "Decking slats", slug: "slats", image: "https://images.unsplash.com/photo-1466637574441-749b8f19452f?auto=format&fit=crop&w=1200&q=80" },
-  { name: "Timber boards", slug: "boards", image: "https://images.unsplash.com/photo-1545324418-cc1a3a10f4f8?auto=format&fit=crop&w=1200&q=80" },
-  { name: "Structural timber", slug: "substructure", image: "https://images.unsplash.com/photo-1565178899192-71e7b3e6c8e6?auto=format&fit=crop&w=1200&q=80" },
-  { name: "Laminated beams", slug: "laminated-beams", image: "https://images.unsplash.com/photo-1493946740644-2d83a1dcb18e?auto=format&fit=crop&w=1200&q=80" },
+  { name: "Timber decking", slug: "decking", image: products.find(p => p.categorySlug === 'decking' && !/screws/i.test(p.name))!.image },
+  { name: "Decking slats", slug: "slats", image: products.find(p => p.categorySlug === 'slats' && !/screws/i.test(p.name))!.image },
+  { name: "Timber boards", slug: "boards", image: products.find(p => p.categorySlug === 'boards' && !/screws/i.test(p.name))!.image },
+  { name: "Structural timber", slug: "substructure", image: products.find(p => p.categorySlug === 'substructure' && !/screws/i.test(p.name))!.image },
+  { name: "Laminated beams", slug: "laminated-beams", image: products.find(p => p.categorySlug === 'laminated-beams' && !/screws/i.test(p.name))!.image },
 
   { name: "Premium Decking", slug: 'premium-decking', image: products.find(p => p.slug === 'timmdek-rockies-decking-aspen')!.image },
   { name: "Composite Decking", slug: 'composite-decking', image: products.find(p => p.slug === 'timmdek-alps-decking-range')!.image },
