@@ -78,7 +78,7 @@ export function ProductDetailPage() {
                     activeImage === i ? 'border-copper ring-1 ring-copper' : 'border-champagne/20'
                   }`}
                 >
-                  <img src={img} alt={`${product.name} view ${i + 1}`} className="h-full w-full object-cover" />
+                  <SmartImage src={img} alt={`${product.name} view ${i + 1}`} className="h-full w-full" />
                 </button>
               ))}
             </div>

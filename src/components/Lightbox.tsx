@@ -1,3 +1,4 @@
+import { SmartImage } from '@/components/SmartImage';
 import { useEffect, useCallback } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -65,11 +66,7 @@ export function Lightbox({
         </>
       )}
 
-      <img
-        src={images[index]}
-        alt={`Image ${index + 1}`}
-        className="max-h-[85vh] max-w-[90vw] object-contain fade-in"
-      />
+      <SmartImage src={images[index]} alt={`Image ${index + 1}`} className="w-[90vw] h-[85vh]" imgClassName="!object-contain" />
 
       {images.length > 1 && (
         <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
