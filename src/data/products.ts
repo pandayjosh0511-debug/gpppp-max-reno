@@ -14,7 +14,19 @@ const historicLabels: Record<string,string> = {"decking":"Timber decking","slats
 const historicImage: Record<string,string> = {"decking":"historic-decking","slats":"historic-slats","boards":"historic-boards","oils":"historic-oils","substructure":"historic-substructure","laminated-beams":"historic-laminated-beams"};
 const archivedProducts: Product[] = historicalRows.map(([category,name,historicalPrice],index) => {
  const image = '/images/catalogue/' + historicImage[category] + '.svg';
- return { id: 'historic-'+(index+1),slug:'historic-'+(index+1),name,category:historicLabels[category],categorySlug:category,price:null,shortDescription:'Historical Reno Decks catalogue entry — request an updated quotation.',description:'This listing was carried over from the previous Reno Decks shop. Availability, specifications and selling price require confirmation.',overview:'Historical catalogue reference. Price not approved for sale.',image,gallery:[image],finishes:[],features:['Quotation required','Details subject to confirmation'],details:[{label:'Status',value:'Historical shop listing'}, {label:'Pricing',value:'Ask for a current quotation'}],featured:false };
+ const amount = Number(historicalPrice.replace(/[^0-9.]/g, ''));
+ const vatKnown = /ex VAT/i.test(historicalPrice);
+ const price = vatKnown && Number.isFinite(amount) && amount > 0 ? amount : null;
+ const descriptions: Record<string,string> = {
+  decking: 'Timber decking material for outdoor projects.',
+  slats: 'Timber slats for suitable decking and screening projects.',
+  boards: 'Sheet material for suitable construction and joinery applications.',
+  oils: 'Deck care product for suitable timber surfaces. Follow the manufacturer instructions.',
+  substructure: 'Structural timber supplied in the listed dimensions. Confirm grade and suitability before installation.',
+  'laminated-beams': 'Laminated pine beam in the listed dimensions. Confirm treatment, grade and engineering requirements before installation.'
+ };
+ const summary = /screws/i.test(name) ? 'Stainless steel decking screws in the listed size.' : descriptions[category];
+ return { id: 'historic-'+(index+1),slug:'historic-'+(index+1),name,category:historicLabels[category],categorySlug:category,price,shortDescription:summary,description: name + '. ' + summary + ' Contact Reno Decks to confirm availability and final quotation.',overview:summary,image,gallery:[image],finishes:[],features:['Original catalogue listing','Availability subject to confirmation'],details:[{label:'Original shop price',value:historicalPrice},{label:'VAT',value:vatKnown?'Excluded from listed price':'Not specified in archived listing; confirm on enquiry'},{label:'Images',value:'Temporary illustrative reference'}],featured:false };
 });
 
 export const products: Product[] = [
