@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Eye, Plus, ArrowRight } from 'lucide-react';
 import type { Product } from '@/data/products';
 import { useCart, formatPrice } from '@/context/CartContext';
+import { selectedVariant } from '@/data/products';
 import { SmartImage } from '@/components/SmartImage';
 
 export function ProductCard({
@@ -21,7 +22,7 @@ export function ProductCard({
       <div className="relative aspect-[4/5] overflow-hidden bg-sage/20">
         <Link to={`/product/${product.slug}`}>
           <SmartImage
-            src={product.image}
+            src={selectedVariant(product, selectedFinish)?.image ?? product.image}
             alt={product.name}
             className="h-full w-full"
             imgClassName="img-zoom object-contain p-6"

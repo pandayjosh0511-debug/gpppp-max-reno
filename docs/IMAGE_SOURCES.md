@@ -7,3 +7,6 @@ Other shop cards use representative architectural lifestyle photography from Uns
 Original Reno Decks projects named in the previous website include The ProShop, Burger King, Constantia Home and Bishopcourt Home. These have not been presented as documented photographic case studies because their corresponding original photographs were not provided.
 
 Replace illustrative lifestyle imagery with the original job photographs or direct manufacturer product images when those assets are available. Do not imply generic imagery is a completed Reno Decks installation.
+
+## Original RenoDecks uploads
+Matched local catalogue images to Alps/Andes decking, Rockies Aspen/Cedar, 2D/3D cladding, Rockies trim, Andes baluster, Garapa decking and laminated beams. Remaining unmatched images retain existing references. Accessories and oils stay deferred. No project photos identified by filename in this batch.
