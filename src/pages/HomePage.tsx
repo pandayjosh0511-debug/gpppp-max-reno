@@ -115,7 +115,7 @@ export function HomePage() {
 
           <div className="grid gap-4 md:grid-cols-12 md:gap-5">
             {categories.map((category, index) => (
-              <Reveal key={category.slug} delay={`reveal-delay-${Math.min(index % 4 + 1, 4)}` as never} className={categoryLayout[index % categoryLayout.length] ?? 'md:col-span-4 aspect-[4/3]'}>
+              <Reveal key={category.slug} delay={`reveal-delay-${Math.min(index % 4 + 1, 4)}` as never} className={index < 2 ? categoryLayout[index] : 'md:col-span-4 aspect-[4/3]'}>
                 <Link to={`/shop?category=${category.slug}`} className="group relative block h-full overflow-hidden edge-light">
                   <SmartImage src={category.image} alt={category.name} className="h-full w-full" imgClassName="img-zoom" />
                   <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/20 to-transparent" />
