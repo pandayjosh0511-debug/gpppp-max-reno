@@ -6,7 +6,7 @@ import { useCart, formatPrice } from '@/context/CartContext';
 export function CartPage() {
   const { lines, remove, updateQuantity, clear, subtotal, count } = useCart();
   const [quoteOpen, setQuoteOpen] = useState(false);
-  const enquiryBody = ['Hello RenoDecks,', '', 'Please quote on the following materials:', ...lines.map(line => line.name + (line.finish ? ' — ' + line.finish : '') + ' | Qty: ' + line.quantity + ' | ' + formatPrice(line.price)), '', 'Please confirm VAT, availability and delivery.', ''].join('\n');
+  const enquiryBody = ['Hello RenoDecks,', '', 'Please quote on the following materials:', ...lines.map(line => line.name + (line.finish ? ' — ' + line.finish : '') + ' | Qty: ' + line.quantity + ' | ' + (line.archivedPrice ?? formatPrice(line.price))), '', 'Please confirm VAT, availability and delivery.', ''].join('\n');
   const enquiryHref = 'mailto:info@renodecks.co.za?subject=' + encodeURIComponent('RenoDecks materials quotation request') + '&body=' + encodeURIComponent(enquiryBody);
 
   if (lines.length === 0) {
@@ -65,7 +65,7 @@ export function CartPage() {
                             {line.name}
                           </Link>
                           <p className="text-[0.65rem] uppercase tracking-wider-2 text-ink/50 mt-1">
-                            Finish: {line.finish}
+                            Selection: {line.finish || 'Standard'}
                           </p>
                         </div>
                         <button
@@ -95,7 +95,7 @@ export function CartPage() {
                           </button>
                         </div>
                         <span className="price-display text-xl text-ink">
-                          {line.price !== null ? formatPrice(line.price * line.quantity) : 'Price on Request'}
+                          {line.price !== null ? formatPrice(line.price * line.quantity) : (line.archivedPrice ? line.archivedPrice + ' / unit; VAT to confirm' : 'Price on Request')}
                         </span>
                       </div>
                     </div>
@@ -122,7 +122,7 @@ export function CartPage() {
                     <span className="text-ink">{count}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-ink/60">Priced Subtotal</span>
+                    <span className="text-ink/60">Priced Subtotal (excl. VAT)</span>
                     <span className="text-ink font-medium">
                       {subtotal > 0 ? formatPrice(subtotal) : '—'}
                     </span>
@@ -135,7 +135,7 @@ export function CartPage() {
                 </div>
 
                 <div className="flex justify-between items-center mb-8">
-                  <span className="text-[0.7rem] uppercase tracking-wider-2 text-ink/60">Estimated Total</span>
+                  <span className="text-[0.7rem] uppercase tracking-wider-2 text-ink/60">Estimated Subtotal</span>
                   <span className="price-display text-3xl text-ink">
                     {subtotal > 0 ? formatPrice(subtotal) : 'On Request'}
                   </span>
@@ -192,14 +192,14 @@ export function CartPage() {
                       </div>
                     </div>
                     <span className="text-sm text-ink shrink-0">
-                      {line.price !== null ? formatPrice(line.price * line.quantity) : 'On Request'}
+                      {line.price !== null ? formatPrice(line.price * line.quantity) : (line.archivedPrice ? line.archivedPrice + ' / unit' : 'On Request')}
                     </span>
                   </div>
                 ))}
               </div>
 
               <div className="flex justify-between items-center mb-6">
-                <span className="text-[0.7rem] uppercase tracking-wider-2 text-ink/60">Priced Subtotal</span>
+                <span className="text-[0.7rem] uppercase tracking-wider-2 text-ink/60">Priced Subtotal (excl. VAT)</span>
                 <span className="price-display text-2xl text-ink">
                   {subtotal > 0 ? formatPrice(subtotal) : 'On Request'}
                 </span>

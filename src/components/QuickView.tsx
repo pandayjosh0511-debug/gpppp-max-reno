@@ -80,7 +80,7 @@ export function QuickView({
             {/* Finishes */}
             <div className="mb-6">
               <p className="text-[0.6rem] uppercase tracking-wider-2 text-ink/50 mb-3">Finish</p>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {product.finishes.map((f) => (
                   <button
                     key={f.name}

@@ -96,7 +96,7 @@ export function ProductDetailPage() {
             {/* Finishes */}
             <div className="mb-8">
               <p className="text-[0.6rem] uppercase tracking-wider-2 text-porcelain/50 mb-3">
-                Finish — {finish}
+                {product.finishes.length ? 'Finish — ' + finish : ''}
               </p>
               <div className="flex flex-wrap gap-3">
                 {product.finishes.map((f) => (

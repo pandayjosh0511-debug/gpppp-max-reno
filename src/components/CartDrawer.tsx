@@ -65,9 +65,9 @@ export function CartDrawer() {
                       {line.name}
                     </Link>
                     <p className="text-[0.65rem] uppercase tracking-wider-2 text-ink/50 mt-1">
-                      Finish: {line.finish}
+                      Selection: {line.finish || 'Standard'}
                     </p>
-                    <p className="price-display mt-1 text-sm text-copper">{formatPrice(line.price)}</p>
+                    <p className="price-display mt-1 text-sm text-copper">{line.archivedPrice ?? formatPrice(line.price)}</p>
                     <div className="flex items-center justify-between mt-3">
                       <div className="flex items-center border border-ink/15">
                         <button
@@ -106,14 +106,14 @@ export function CartDrawer() {
           <div className="border-t border-ink/10 p-6 space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-[0.7rem] uppercase tracking-wider-2 text-ink/60">
-                Priced Subtotal
+                Priced Subtotal (excl. VAT)
               </span>
               <span className="price-display text-2xl text-ink">
                 {subtotal > 0 ? formatPrice(subtotal) : '—'}
               </span>
             </div>
             <p className="text-[0.65rem] text-ink/40">
-              Items without demo prices are quoted on request.
+              Final VAT, availability and delivery are confirmed on quotation.
             </p>
             <div className="flex gap-3">
               <Link to="/shop" onClick={close} className="btn-outline !border-ink/20 text-ink/70 flex-1 !text-[0.65rem]">

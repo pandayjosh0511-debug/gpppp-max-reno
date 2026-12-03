@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from 'react';
-import { getProduct, selectedVariant, selectionLabel, selectionPrice } from '@/data/products';
+import { getProduct, selectedVariant, selectionLabel, selectionPrice, selectionDisplay } from '@/data/products';
 
 export type CartLine = {
   productId: string;
@@ -9,6 +9,7 @@ export type CartLine = {
   quantity: number;
   price: number | null;
   image: string;
+  archivedPrice?: string;
 };
 
 type CartContextType = {
@@ -39,7 +40,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored) as CartLine[];
-        setLines(parsed.filter(line => !!getProduct(line.slug)));
+        setLines(parsed.filter(line => !!getProduct(line.slug)).map(line => { const product = getProduct(line.slug)!; return {...line, price: selectionPrice(product,line.finish), archivedPrice: selectionDisplay(product,line.finish)}; }));
       }
     } catch {
       // ignore
@@ -76,6 +77,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           finish,
           quantity,
           price: selectionPrice(product, finish),
+          archivedPrice: selectionDisplay(product, finish),
           image: variant?.image ?? product.image,
         },
       ];
