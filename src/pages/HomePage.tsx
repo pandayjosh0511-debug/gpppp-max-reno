@@ -1,43 +1,26 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight, Compass, MessageCircle, Ruler } from 'lucide-react';
-import { products, categories } from '@/data/products';
 import { projects } from '@/data/projects';
-import type { Product } from '@/data/products';
-import { ProductCard } from '@/components/ProductCard';
-import { QuickView } from '@/components/QuickView';
 import { Reveal } from '@/components/Reveal';
 import { SmartImage } from '@/components/SmartImage';
-import { FloatingCollectionNav } from '@/components/FloatingCollectionNav';
 
 const heroImg = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80';
 const introImg = 'https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=1200&q=80';
-const textureImg = 'https://images.unsplash.com/photo-1416339306562-f3d12fefd36f?auto=format&fit=crop&w=1600&q=80';
 const ctaImg = 'https://images.unsplash.com/photo-1564013799919-ab6000bffc30?auto=format&fit=crop&w=1920&q=80';
 
-const categoryLayout = [
-  'md:col-span-7 aspect-[16/10]',
-  'md:col-span-5 aspect-[16/10]',
-  'md:col-span-4 aspect-[4/3]',
-  'md:col-span-4 aspect-[4/3]',
-  'md:col-span-4 aspect-[4/3]',
-  'md:col-span-4 aspect-[4/3]',
-];
 
 const planSteps = [
-  { number: '01', title: 'Explore Materials', text: 'Discover decking, cladding and architectural finishes.', icon: Compass },
-  { number: '02', title: 'Share Your Vision', text: 'Tell us about your space, requirements and measurements.', icon: MessageCircle },
+  { number: '01', title: 'Discuss Your Project', text: 'Tell us what you want to build or renovate.', icon: Compass },
+  { number: '02', title: 'Choose Your Materials', text: 'Discuss suitable finishes, requirements and measurements.', icon: MessageCircle },
   { number: '03', title: 'Request a Quote', text: 'Get in touch to discuss your project and next steps.', icon: Ruler },
 ];
 
 export function HomePage() {
-  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
-  const featuredProducts = products.filter((p) => p.featured).slice(0, 6);
-  const featuredProjects = projects.slice(0, 4);
+  const featuredProjects = projects.slice(0, 2);
 
   return (
     <>
-      <section className="relative flex min-h-[700px] h-screen items-center overflow-visible bg-obsidian">
+      <section className="relative flex min-h-[620px] h-[85svh] items-center overflow-hidden bg-obsidian">
         <div className="absolute inset-0 hero-scale">
           <SmartImage src={heroImg} alt="Luxury home with outdoor timber deck at dusk" className="h-full w-full" loading="eager" fetchPriority="high" />
         </div>
@@ -46,7 +29,7 @@ export function HomePage() {
 
         <div className="relative container-lux w-full pt-20 md:pt-24">
           <p className="eyebrow text-champagne mb-5 reveal-up delay-300">
-            Premium Decking &amp; Architectural Surfaces
+            Decking &amp; Outdoor Contractors
           </p>
           <h1 className="heading-arch max-w-5xl text-5xl leading-[0.9] text-porcelain reveal-up delay-400 sm:text-6xl md:text-7xl lg:text-8xl">
             Crafted for
@@ -56,11 +39,11 @@ export function HomePage() {
             </span>
           </h1>
           <p className="mt-7 max-w-xl text-base leading-relaxed text-porcelain/80 md:text-lg reveal-up delay-500">
-            Premium decking, architectural finishes and outdoor solutions for exceptional spaces.
+            Decking, cladding and outdoor construction solutions for residential and commercial spaces.
           </p>
           <div className="mt-9 flex flex-col gap-4 sm:flex-row reveal-up delay-600">
-            <Link to="/shop" className="btn-primary">
-              Explore the Collection <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            <Link to="/contact" className="btn-primary">
+              Request a Quote <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </Link>
             <Link to="/projects" className="btn-outline !border-emerald bg-forest/80 text-porcelain hover:!bg-emerald hover:!text-porcelain">
               View Our Work
@@ -75,23 +58,22 @@ export function HomePage() {
           </div>
           <ArrowDown className="h-3 w-3 text-emerald" strokeWidth={1.5} />
         </div>
-        <FloatingCollectionNav />
       </section>
 
-      <section className="bg-porcelain pb-20 pt-32 md:pb-28 md:pt-40">
+      <section className="bg-porcelain py-16 md:py-24">
         <div className="container-lux grid items-center gap-12 md:grid-cols-2 md:gap-20">
           <Reveal>
-            <p className="eyebrow mb-5">The Reno Decks Collection</p>
+            <p className="eyebrow mb-5">What We Do</p>
             <h2 className="heading-arch mb-7 text-4xl text-ink md:text-5xl lg:text-6xl">
-              Materials for
+              Outdoor spaces,
               <br />
-              <span className="font-serif normal-case italic font-light tracking-normal text-copper">thoughtful spaces.</span>
+              <span className="font-serif normal-case italic font-light tracking-normal text-copper">built to last.</span>
             </h2>
             <p className="mb-8 max-w-md text-base leading-relaxed text-ink/70 md:text-lg">
-              Explore decking, cladding and architectural finishes selected to bring character to contemporary outdoor environments.
+              From decking and cladding to outdoor architectural finishes, RenoDecks helps bring your project from concept to installation.
             </p>
-            <Link to="/about" className="btn-ghost">
-              Discover Our Story <ArrowRight className="h-4 w-4 arrow-anim" strokeWidth={1.5} />
+            <Link to="/services" className="btn-ghost">
+              Explore Our Services <ArrowRight className="h-4 w-4 arrow-anim" strokeWidth={1.5} />
             </Link>
           </Reveal>
           <Reveal delay="reveal-delay-2" className="relative">
@@ -100,89 +82,6 @@ export function HomePage() {
             </div>
             <div className="absolute -bottom-6 -left-6 hidden h-32 w-32 border border-copper/30 md:block" />
           </Reveal>
-        </div>
-      </section>
-
-      <section className="bg-limestone py-20 md:py-28">
-        <div className="container-lux">
-          <Reveal className="mb-12 max-w-2xl">
-            <p className="eyebrow mb-4">The Collection</p>
-            <h2 className="heading-arch mb-4 text-4xl text-ink md:text-5xl">Explore Our Collections.</h2>
-            <p className="text-base leading-relaxed text-ink/60 md:text-lg">
-              Materials and finishes for thoughtfully designed spaces.
-            </p>
-          </Reveal>
-
-          <div className="grid gap-4 md:grid-cols-12 md:gap-5">
-            {categories.map((category, index) => (
-              <Reveal key={category.slug} delay={`reveal-delay-${Math.min(index % 4 + 1, 4)}` as never} className={index < 2 ? categoryLayout[index] : 'md:col-span-4 aspect-[4/3]'}>
-                <Link to={`/shop?category=${category.slug}`} className="group relative block h-full overflow-hidden edge-light">
-                  <SmartImage src={category.image} alt={category.name} className="h-full w-full" imgClassName="img-zoom" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/20 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-5 md:p-6">
-                    <h3 className="mb-2 text-lg font-light text-porcelain md:text-xl">{category.name}</h3>
-                    <span className="inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-wider-2 text-champagne">
-                      Explore Collection <ArrowRight className="h-3.5 w-3.5 arrow-anim" strokeWidth={1.5} />
-                    </span>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="relative overflow-hidden bg-obsidian py-20 md:py-28">
-        <div className="absolute inset-0 ambient-glow" />
-        <div className="relative container-lux grid items-center gap-12 md:grid-cols-2 md:gap-20">
-          <Reveal className="relative">
-            <div className="relative aspect-square overflow-hidden">
-              <SmartImage src={textureImg} alt="Timber material close-up texture" className="h-full w-full" imgClassName="img-zoom" />
-              <div className="absolute inset-0 bg-gradient-to-tr from-copper/20 to-transparent" />
-            </div>
-          </Reveal>
-          <Reveal delay="reveal-delay-2">
-            <p className="eyebrow mb-5 text-champagne">Materials &amp; Finishes</p>
-            <h2 className="heading-arch mb-5 text-4xl text-porcelain md:text-5xl">Texture, Tone &amp; Detail.</h2>
-            <p className="mb-8 max-w-md text-base leading-relaxed text-porcelain/70 md:text-lg">
-              Explore the textures, tones and details that define your space.
-            </p>
-            <div className="flex flex-wrap gap-2 border-t border-emerald/50 pt-5">
-              {['Walnut', 'Teak', 'Charcoal', 'Ash Grey'].map((finish) => (
-                <Link
-                  key={finish}
-                  to={`/shop?search=${encodeURIComponent(finish)}`}
-                  className="border border-emerald/60 px-3 py-2 text-[0.65rem] uppercase tracking-wider-2 text-porcelain/80 transition-colors hover:border-copper hover:text-champagne"
-                >
-                  {finish}
-                </Link>
-              ))}
-            </div>
-            <Link to="/shop" className="btn-ghost mt-8 text-champagne">
-              Browse Materials <ArrowRight className="h-4 w-4 arrow-anim" strokeWidth={1.5} />
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="bg-porcelain py-20 md:py-28">
-        <div className="container-lux">
-          <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-5">
-            <div>
-              <p className="eyebrow mb-4">Materials in Context</p>
-              <h2 className="heading-arch text-4xl text-ink md:text-5xl">The Material Edit.</h2>
-            </div>
-            <Link to="/shop" className="btn-ghost">
-              View All Products <ArrowRight className="h-4 w-4 arrow-anim" strokeWidth={1.5} />
-            </Link>
-          </Reveal>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 md:gap-8">
-            {featuredProducts.map((product, index) => (
-              <Reveal key={product.id} delay={`reveal-delay-${(index % 3) + 1}` as never}>
-                <ProductCard product={product} onQuickView={setQuickViewProduct} />
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -225,7 +124,7 @@ export function HomePage() {
             <p className="eyebrow mb-4 text-champagne">Plan Your Project</p>
             <h2 className="heading-arch mb-4 text-4xl text-porcelain md:text-5xl">Your Project Starts Here.</h2>
             <p className="text-base leading-relaxed text-porcelain/70 md:text-lg">
-              A clear path from first material choice to a considered outdoor space.
+              A clear path from your initial enquiry to planning your outdoor project.
             </p>
           </Reveal>
           <div className="grid gap-8 md:grid-cols-3 md:gap-6">
@@ -250,6 +149,17 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="bg-porcelain py-12 md:py-16">
+        <div className="container-lux flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div>
+            <p className="eyebrow mb-3">Materials &amp; Supplies</p>
+            <h2 className="heading-arch text-3xl text-ink md:text-4xl">Shopping for materials?</h2>
+            <p className="mt-3 text-ink/70">Browse our decking, timber and outdoor product catalogue.</p>
+          </div>
+          <Link to="/shop" className="btn-primary shrink-0">Visit the Shop <ArrowRight className="h-4 w-4" strokeWidth={1.5} /></Link>
+        </div>
+      </section>
+
       <section className="relative overflow-hidden bg-obsidian">
         <SmartImage src={ctaImg} alt="Outdoor terrace at golden hour" className="absolute inset-0 h-full w-full opacity-45" imgClassName="hero-scale" />
         <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/75 to-obsidian/50" />
@@ -270,7 +180,6 @@ export function HomePage() {
         </div>
       </section>
 
-      <QuickView product={quickViewProduct} onClose={() => setQuickViewProduct(null)} />
     </>
   );
 }
