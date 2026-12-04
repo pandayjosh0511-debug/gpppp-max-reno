@@ -8,8 +8,8 @@ const navLinks = [
   { label: 'About', path: '/about' },
   { label: 'Services', path: '/services' },
   { label: 'Projects', path: '/projects' },
-  { label: 'Shop', path: '/shop' },
   { label: 'Contact', path: '/contact' },
+  { label: 'Shop', path: '/shop' },
 ];
 
 export function Header() {
@@ -23,6 +23,7 @@ export function Header() {
   const navigate = useNavigate();
 
   const isHome = location.pathname === '/';
+  const isShopping = /^\/(shop|product|cart)(\/|$)/.test(location.pathname);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -101,6 +102,8 @@ export function Header() {
 
           {/* Right actions */}
           <div className="flex items-center gap-4 md:gap-5">
+            {(isShopping || count > 0) && (
+              <>
             <button
               onClick={() => setSearchOpen((s) => !s)}
               className="text-porcelain/80 hover:text-champagne transition-colors duration-300"
@@ -120,6 +123,8 @@ export function Header() {
                 </span>
               )}
             </button>
+              </>
+            )}
             <Link
               to="/contact"
               className="hidden md:inline-flex btn-primary !px-6 !py-3 !text-[0.65rem]"
@@ -147,7 +152,7 @@ export function Header() {
                   type="text"
                   value={searchValue}
                   onChange={(e) => setSearchValue(e.target.value)}
-                  placeholder="Search the collection..."
+                  placeholder="Search products..."
                   className="flex-1 bg-transparent border-b border-champagne/20 py-2 text-porcelain placeholder:text-porcelain/40 focus:border-copper focus:outline-none"
                 />
                 <button type="submit" className="btn-ghost">
