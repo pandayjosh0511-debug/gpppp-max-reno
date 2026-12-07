@@ -225,3 +225,16 @@
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Accessible contractor-first refresh */
+body { background:#fff; }
+.reveal,.reveal-up,.fade-in { opacity:1; transform:none; animation:none; }
+.btn-primary { background:#397a43; color:white; border:1px solid #397a43; box-shadow:none; font-size:.85rem; letter-spacing:normal; text-transform:none; }
+.btn-primary:hover { background:#286134; color:white; box-shadow:none; border-color:#286134; }
+.btn-ghost { color:#397a43; font-size:.85rem; letter-spacing:normal; text-transform:none; }
+.btn-outline:hover { background:#397a43; color:white; }
+.eyebrow { letter-spacing:.12em; }
+.heading-arch { text-transform:none; font-weight:600; line-height:1.1; }
+main { padding-top:80px; }
+main .bg-porcelain, main .bg-limestone { background:#fff; }
+:focus-visible { outline:3px solid #397a43; outline-offset:3px; }
