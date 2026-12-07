@@ -31,7 +31,7 @@ export function ProductCard({
         {/* Quick view button */}
         <button
           onClick={() => onQuickView(product)}
-          className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-obsidian/85 backdrop-blur-sm py-3 text-[0.65rem] uppercase tracking-wider-2 text-porcelain translate-y-0 md:translate-y-full transition-transform duration-500 group-hover:translate-y-0 focus-visible:translate-y-0 hover:bg-copper"
+          className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-[#437943] py-3 text-[0.65rem] uppercase tracking-wider-2 text-porcelain translate-y-0 focus-visible:translate-y-0 hover:bg-copper"
         >
           <Eye className="h-3.5 w-3.5" strokeWidth={1.5} />
           Quick View
@@ -45,7 +45,7 @@ export function ProductCard({
       </div>
 
       {/* Info */}
-      <div className="p-5 flex flex-col flex-1 border-t border-ink/10">
+      <div className="p-3 md:p-5 flex flex-col flex-1 border-t border-ink/10">
         <p className="text-[0.6rem] uppercase tracking-wider-2 text-copper mb-2">{product.category}</p>
         <Link
           to={`/product/${product.slug}`}
@@ -55,7 +55,7 @@ export function ProductCard({
         </Link>
 
         {/* Finishes */}
-        <div className="flex items-center gap-1.5 mb-4">
+        <div className="flex flex-wrap items-center gap-1.5 mb-3">
           {product.finishes.map((f) => (
             <button
               key={f.name}
@@ -71,8 +71,8 @@ export function ProductCard({
         </div>
 
         <div className="mt-auto flex flex-wrap gap-2 items-center justify-between">
-          <span className="price-display text-[1.35rem] md:text-2xl text-ink">{product.variants && product.price !== null ? 'From ' : ''}{formatPrice(product.price)}</span>
-          {product.variants || product.price === null ? <Link to={`/product/${product.slug}`} className="border border-emerald/60 px-3 py-2 text-[0.65rem] uppercase tracking-wider text-emerald hover:bg-emerald hover:text-white">Select options</Link> : <button
+          <span className="price-display text-sm md:text-lg text-ink">{product.variants && product.price !== null ? 'From ' : ''}{formatPrice(product.price)}</span>
+          {product.variants || product.price === null ? <Link to={`/product/${product.slug}`} className="rounded-md bg-[#437943] px-3 py-2 text-xs font-semibold text-white">Select options</Link> : <button
             onClick={() => add(product.slug, selectedFinish, 1)}
             className="flex h-10 w-10 shrink-0 items-center justify-center border border-emerald/60 text-emerald transition-all duration-300 hover:bg-emerald hover:border-emerald hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
             aria-label="Add to cart"
