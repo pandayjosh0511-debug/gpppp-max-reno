@@ -4,7 +4,6 @@ import { PageHero } from '@/components/PageHero';
 import { Reveal } from '@/components/Reveal';
 import { SmartImage } from '@/components/SmartImage';
 
-const heroImg = 'https://images.unsplash.com/photo-1600573472556-e636c2acda88?auto=format&fit=crop&w=1920&q=80';
 const sideImg = 'https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=1000&q=80';
 
 const projectTypes = ['Residential', 'Commercial', 'Hospitality', 'Other'];
@@ -67,12 +66,7 @@ export function ContactPage() {
 
   return (
     <>
-      <PageHero
-        eyebrow="Contact"
-        title={
-          <>
-            Let's create
-            <br />
+      <PageHero eyebrow="Contact" title="Get in Touch" description="Ready to start your project? Contact us for a quote or advice." image="" />
             <span className="font-serif italic font-light text-champagne normal-case tracking-normal">something exceptional.</span>
           </>
         }
@@ -80,10 +74,10 @@ export function ContactPage() {
         image={heroImg}
       />
 
-      <section className="bg-porcelain py-24 md:py-32">
-        <div className="container-lux grid lg:grid-cols-2 gap-12 md:gap-20">
+      <section className="bg-white py-8 md:py-12"><div className="container-lux flex gap-3 mb-6"><a className="btn-primary flex-1" href="tel:+27824951628"><Phone size={18}/> Call Us</a><a className="btn-outline rounded-md text-copper flex-1" href="mailto:info@renodecks.co.za"><Mail size={18}/> Email Us</a></div>
+        <div className="container-lux grid lg:grid-cols-2 gap-8 md:gap-12">
           {/* Left — info */}
-          <Reveal>
+          <Reveal className="order-2 lg:order-1">
             <p className="eyebrow mb-6">Get in Touch</p>
             <h2 className="heading-arch text-4xl md:text-5xl text-ink mb-8">
               Begin the
@@ -128,8 +122,8 @@ export function ContactPage() {
           </Reveal>
 
           {/* Right — form */}
-          <Reveal delay="reveal-delay-2">
-            <div className="bg-white p-8 md:p-10 border border-ink/10">
+          <Reveal className="order-1 lg:order-2">
+            <div className="bg-white p-5 md:p-8 border border-ink/10 rounded-xl">
               {submitted ? (
                 <div className="flex flex-col items-center justify-center py-16 text-center">
                   <div className="flex h-16 w-16 items-center justify-center border border-copper rounded-full mb-6">
