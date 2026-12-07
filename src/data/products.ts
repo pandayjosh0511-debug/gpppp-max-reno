@@ -74,10 +74,10 @@ const hasReviewImage = (path: string) => reviewImagePaths.has(path);
 const groups = new Map<string, Product[]>();
 // Hidden for Max's review; source entries retained for later restoration.
 for (const source of individualProducts) {
- if (!hasReviewImage(source.image)) continue;
- const variants = source.variants?.filter(v => hasReviewImage(v.image));
+ if (source.categorySlug === 'oils' || /Deck Degrayer|DeckOil/i.test(source.name)) continue;
+ const variants = source.variants;
  if (source.variants?.length && !variants?.length) continue;
- const item = {...source, variants, gallery: source.gallery.filter(hasReviewImage), finishes: source.finishes.filter(f => !variants?.length || variants.some(v => v.label === f.name))};
+ const item = {...source, image: hasReviewImage(source.image) ? source.image : (source.variants?.find(v => hasReviewImage(v.image))?.image ?? source.image), variants, gallery: source.gallery.length ? source.gallery : [source.image], finishes: source.finishes.filter(f => !variants?.length || variants.some(v => v.label === f.name))};
  if (item.categorySlug === 'accessories' || /Stainless Steel Decking Screws/i.test(item.name) || ['contemporary-balustrade-system','architectural-balustrade-post','balustrade-rail-component'].includes(item.slug)) continue;
  if (item.slug === 'garapa-140-decking') { groups.set(item.name,[item]); continue; }
  const family = familyRules.find(([pattern]) => pattern.test(item.name))?.[1] ?? item.name;
