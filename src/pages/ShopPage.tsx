@@ -8,7 +8,6 @@ import { QuickView } from '@/components/QuickView';
 import { PageHero } from '@/components/PageHero';
 import { Reveal } from '@/components/Reveal';
 
-const heroImg = 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1920&q=80';
 
 type SortOption = 'featured' | 'name-asc' | 'price-asc' | 'price-desc';
 
@@ -201,12 +200,7 @@ export function ShopPage() {
 
   return (
     <>
-      <PageHero
-        eyebrow="The Collection"
-        title={
-          <>
-            The Material
-            <br />
+      <PageHero eyebrow="Materials & supplies" title="Our Products" description="Explore premium decking, cladding and outdoor architectural products." image="" />
             <span className="font-serif italic font-light text-champagne normal-case tracking-normal">Collection.</span>
           </>
         }
@@ -214,9 +208,9 @@ export function ShopPage() {
         image={heroImg}
       />
 
-      <section className="bg-porcelain py-16 md:py-24">
+      <section className="bg-white py-8 md:py-12">
         <div className="container-lux">
-          {/* Toolbar */}
+          <div className="mb-5 flex items-center gap-3 rounded-lg border border-gray-300 p-3"><Search size={20}/><input aria-label="Search products" className="w-full outline-none" placeholder="Search products..." value={search} onChange={e=>setSearch(e.target.value)}/></div><div className="flex gap-2 overflow-x-auto pb-4 mb-4"><button onClick={()=>setSelectedCategories([])} className="shrink-0 rounded-full border border-copper px-4 py-2 text-sm">All Products</button>{categories.map(c=><button key={c.slug} onClick={()=>setSelectedCategories([c.slug])} className={'shrink-0 rounded-full border border-copper px-4 py-2 text-sm '+(selectedCategories.includes(c.slug)?'bg-copper text-white':'text-copper')}>{c.name}</button>)}</div>
           <div className="flex items-center justify-between mb-10 flex-wrap gap-4 border-b border-ink/10 pb-6">
             <p className="text-sm text-ink/60">
               Showing <span className="text-ink font-medium">{filtered.length}</span> of {products.length} products
@@ -262,7 +256,7 @@ export function ShopPage() {
                   </button>
                 </div>
               ) : (
-                <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8">
+                <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 md:gap-6">
                   {filtered.map((product, i) => (
                     <Reveal key={product.id} delay={`reveal-delay-${(i % 3) + 1}` as never}>
                       <ProductCard product={product} onQuickView={setQuickViewProduct} />
