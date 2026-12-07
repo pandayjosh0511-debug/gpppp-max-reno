@@ -22,12 +22,12 @@ export function SmartImage({ src, alt, className = '', imgClassName = '', loadin
   }, [src]);
 
   return (
-    <div className={`relative overflow-hidden ${whiteBackground ? 'bg-white' : 'bg-gradient-to-br from-sage via-ink to-obsidian'} ${className}`}>
+    <div className={`relative overflow-hidden ${whiteBackground ? 'bg-white' : 'bg-neutral-100'} ${className}`}>
       {!loaded && !errored && (
-        <div className={`absolute inset-0 animate-pulse ${whiteBackground ? "bg-neutral-100" : "bg-gradient-to-br from-sage/40 via-ink/60 to-obsidian/80"}`} />
+        <div className={`absolute inset-0 animate-pulse ${whiteBackground ? "bg-neutral-100" : "bg-neutral-100"}`} />
       )}
       {errored ? (
-        <div className={`absolute inset-0 flex items-center justify-center ${whiteBackground ? "bg-white text-ink/50" : "bg-gradient-to-br from-sage via-ink to-obsidian text-champagne/60"}`}>
+        <div className={`absolute inset-0 flex items-center justify-center ${whiteBackground ? "bg-white text-ink/50" : "bg-neutral-100 text-gray-500"}`}>
           <span className="text-[0.6rem] uppercase tracking-ultra-wide">Image unavailable</span>
         </div>
       ) : (
