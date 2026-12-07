@@ -201,12 +201,7 @@ export function ShopPage() {
   return (
     <>
       <PageHero eyebrow="Materials & supplies" title="Our Products" description="Explore premium decking, cladding and outdoor architectural products." image="" />
-            <span className="font-serif italic font-light text-champagne normal-case tracking-normal">Collection.</span>
-          </>
-        }
-        description="Explore premium decking, cladding and outdoor architectural products."
-        image={heroImg}
-      />
+
 
       <section className="bg-white py-8 md:py-12">
         <div className="container-lux">
