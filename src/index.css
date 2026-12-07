@@ -238,3 +238,16 @@ body { background:#fff; }
 main { padding-top:80px; }
 main .bg-porcelain, main .bg-limestone { background:#fff; }
 :focus-visible { outline:3px solid #397a43; outline-offset:3px; }
+
+:root{--forest:#397a43;--bronze:#397a43;--bronze-light:#397a43;--ivory:#fff;}
+body{font-family:Manrope,system-ui,sans-serif;color:#17221a;}
+.btn-primary,.btn-outline{border-radius:6px;min-height:44px;padding:12px 20px;font-weight:700;}
+.input-lux{border:1px solid #d4ddd4;border-radius:7px;padding:12px;background:white;}
+.card-lux{border-radius:10px;box-shadow:none;}
+.heading-serif{font-family:inherit;font-weight:700;}
+.reno-page-hero h1 span{font-style:normal;font-weight:700;color:white;}
+.hero-scale,.img-zoom{animation:none;transition:none;}
+main .bg-limestone{background:#f3f7f3;}
+footer{background:#285c32!important;}
+footer .text-copper{color:white;}
+@media(max-width:640px){.container-lux{padding-left:16px;padding-right:16px;}.card-lux .btn-primary{padding:9px;font-size:12px;}}
