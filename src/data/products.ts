@@ -74,6 +74,8 @@ const hasReviewImage = (path: string) => reviewImagePaths.has(path);
 const groups = new Map<string, Product[]>();
 // Hidden for Max's review; source entries retained for later restoration.
 for (const source of individualProducts) {
+ // Products removed from the public catalogue at the owner's request, including all size variants.
+ if (['mdf-board-9mm','treated-pine-h3','treated-gumpole-h4','galvanised-lipped-channel','cement-mix','concrete-mix','balau-decking','garapa-140-decking'].includes(source.slug) || /Marine Ply|Pine Ply|Hardboard|Shutterply|Structural Garapa|Pine Laminated Beam|Red Grandis|Garapa Decking Slats|Garapa Decking/i.test(source.name)) continue;
  if (source.categorySlug === 'oils' || /Deck Degrayer|DeckOil/i.test(source.name)) continue;
  const variants = source.variants;
  if (source.variants?.length && !variants?.length) continue;
