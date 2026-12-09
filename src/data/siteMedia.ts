@@ -3,10 +3,12 @@ const slot=(label:string,width=1200,height=900):PhotoSpec=>({src:'',label,width,
 const names=["10_42_05 PM-1","10_42_07 PM-2","10_42_09 PM-3","10_42_11 PM-4","10_42_13 PM-5","10_42_14 PM-6","10_42_17 PM-7","10_42_18 PM-8","10_42_20 PM-9","10_42_22 PM-10"];
 const photo=(n:number,label:string,width=1200,height=900,position='center'):PhotoSpec=>({src:'/images/approved/project-'+n+'.webp',label,width,height,position});
 export const originals=names.map(n=>'/images/'+encodeURIComponent('ChatGPT Image Dec 9, 2026, '+n+'.png'));
+const extra=(i:number,label:string):PhotoSpec=>({src:'/images/'+encodeURIComponent('ChatGPT Image Dec 9, 2026, '+["10_55_34 PM-1","10_55_36 PM-2","10_55_38 PM-3","10_55_40 PM-4"][i]+'.png'),label,width:1056,height:1408,position:'center'});
+export const galleryPhotos=[extra(0,'Ocean-view pool deck'),extra(1,'Residential pool decking'),extra(2,'Architectural terrace and cladding'),extra(3,'Poolside decking and pergola')];
 export const media={
  hero:photo(2,'Coastal deck and pool — AI-enhanced project photograph',2400,1200,'center 65%'),
- heroSlides:[photo(8,'Stepped poolside decking — AI-enhanced project photograph',2400,1200),photo(3,'Wraparound residential deck — AI-enhanced project photograph',2400,1200),photo(6,'Covered outdoor living space — AI-enhanced project photograph',2400,1200,'center 60%')],
- philosophy:photo(9,'Decking and architectural screening detail — AI-enhanced photograph',1600,1000),
+ heroSlides:[photo(8,'Stepped poolside decking — AI-enhanced project photograph',2400,1200),photo(3,'Wraparound residential deck — AI-enhanced project photograph',2400,1200),photo(10,'Garden pool surround — AI-enhanced project photograph',2400,1200,'center 65%')],
+ philosophy:photo(4,'Architectural deck corridor — AI-enhanced photograph',1600,1000),
  services:{
  'composite-decking':photo(1,'Grey decking in a residential garden — AI-enhanced photograph',1200,900,'center 80%'),
  'timber-decking':slot('Confirmed natural timber decking photograph'),
