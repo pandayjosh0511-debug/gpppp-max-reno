@@ -11,7 +11,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     "slug": "the-proshop",
-    "title": "Commercial project 01",
+    "title": "The ProShop",
     "category": "Commercial",
     "shortDescription": "Retail project featured in our commercial portfolio.",
     "description": "Retail project featured in our commercial portfolio. Contact our team to discuss materials, dimensions and installation requirements.",
@@ -22,7 +22,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "burger-king",
-    "title": "Commercial project 02",
+    "title": "Burger King",
     "category": "Commercial",
     "shortDescription": "Restaurant project featured in our commercial portfolio.",
     "description": "Restaurant project featured in our commercial portfolio. Contact our team to discuss materials, dimensions and installation requirements.",
