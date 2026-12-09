@@ -1,19 +1,37 @@
-// Replace the empty src values with approved real photo paths in public/images.
 export type PhotoSpec={src:string;label:string;width:number;height:number;position?:string};
-const slot=(label:string,width=1200,height=900):PhotoSpec=>({src:'',label,width,height,position:'center'});
+const slot=(label:string,width=1200,height=900):PhotoSpec=>({src:'',label,width,height});
+const names=["10_42_05 PM-1","10_42_07 PM-2","10_42_09 PM-3","10_42_11 PM-4","10_42_13 PM-5","10_42_14 PM-6","10_42_17 PM-7","10_42_18 PM-8","10_42_20 PM-9","10_42_22 PM-10"];
+const photo=(n:number,label:string,width=1200,height=900,position='center'):PhotoSpec=>({src:'/images/approved/project-'+n+'.webp',label,width,height,position});
+export const originals=names.map(n=>'/images/'+encodeURIComponent('ChatGPT Image Dec 9, 2026, '+n+'.png'));
 export const media={
- hero:slot('Luxury deck, pool and architectural setting',2400,1200),
- heroSlides:[slot('Second approved outdoor installation',2400,1200),slot('Third approved architectural installation',2400,1200)],
- philosophy:slot('Architectural installation detail',1600,1000),
+ hero:photo(2,'Coastal deck and pool — AI-enhanced project photograph',2400,1200,'center 65%'),
+ heroSlides:[photo(8,'Stepped poolside decking — AI-enhanced project photograph',2400,1200),photo(3,'Wraparound residential deck — AI-enhanced project photograph',2400,1200),photo(6,'Covered outdoor living space — AI-enhanced project photograph',2400,1200,'center 60%')],
+ philosophy:photo(9,'Decking and architectural screening detail — AI-enhanced photograph',1600,1000),
  services:{
- 'composite-decking':slot('Composite decking installation'),
- 'timber-decking':slot('Natural timber decking installation'),
- 'architectural-cladding':slot('Architectural cladding installation'),
- 'pergolas':slot('Pergola installation'),
- 'balustrades':slot('Balustrade installation'),
- 'architectural-facade-solutions':slot('Architectural façade installation'),
- 'outdoor-living-solutions':slot('Outdoor living installation'),
+ 'composite-decking':photo(1,'Grey decking in a residential garden — AI-enhanced photograph',1200,900,'center 80%'),
+ 'timber-decking':slot('Confirmed natural timber decking photograph'),
+ 'architectural-cladding':photo(9,'Architectural screening detail — AI-enhanced photograph',1200,900,'left center'),
+ 'pergolas':photo(6,'Covered outdoor entertainment area — AI-enhanced photograph',1200,900,'center 35%'),
+ 'balustrades':photo(5,'Deck and cable balustrade — AI-enhanced photograph'),
+ 'architectural-facade-solutions':photo(7,'Contemporary exterior cladding — AI-enhanced photograph',1200,900,'center 55%'),
+ 'outdoor-living-solutions':photo(6,'Outdoor living space — AI-enhanced photograph'),
  },
- projects:[slot('Approved residential project'),slot('Approved commercial project'),slot('Approved hospitality project')],
- materials:[slot('Composite decking samples',1200,800),slot('Natural timber samples',1200,800),slot('Cladding finishes',1200,800),slot('Decking profiles',1200,800)]
+ projects:[
+ {category:'Residential',title:'Coastal poolside decking',spec:photo(2,'Coastal decking and pool — AI-enhanced photograph')},
+ {category:'Residential',title:'Wraparound decking',spec:photo(3,'Wraparound deck — AI-enhanced photograph')},
+ {category:'Residential',title:'Deck and balustrades',spec:photo(4,'Deck corridor and railings — AI-enhanced photograph')},
+ {category:'Residential',title:'Entrance decking and railing',spec:photo(5,'Entrance deck and cable rail — AI-enhanced photograph')},
+ {category:'Residential',title:'Covered outdoor living',spec:photo(6,'Covered entertainment deck — AI-enhanced photograph',1200,900,'center 55%')},
+ {category:'Residential',title:'Architectural exterior',spec:photo(7,'Exterior cladding — AI-enhanced photograph',1200,900,'center 55%')},
+ {category:'Residential',title:'Raised poolside deck',spec:photo(8,'Raised poolside decking — AI-enhanced photograph')},
+ {category:'Residential',title:'Garden terrace',spec:photo(9,'Garden terrace — AI-enhanced photograph')},
+ {category:'Residential',title:'Garden decking and pool surround',spec:photo(10,'Garden pool surround — AI-enhanced photograph')},
+ {category:'Residential',title:'Residential garden deck',spec:photo(1,'Garden deck — AI-enhanced photograph',1200,900,'center 80%')},
+ ],
+ materials:[
+ {src:'/images/catalogue/Composite%20Decking/Rockies%20Range/aspen-product.jpg',label:'Rockies Aspen composite decking',width:1200,height:800},
+ {src:'/images/catalogue/Composite%20Decking/Apls%20Range/autumnmaple-product.jpg',label:'Alps Autumn Maple composite decking',width:1200,height:800},
+ {src:'/images/catalogue/Composite%20Cladding/2d/aspen2d-product.jpg',label:'Aspen cladding profile',width:1200,height:800},
+ {src:'/images/catalogue/Composite%20Decking/Andes%20Range/ash-product.jpg',label:'Andes Ash decking',width:1200,height:800}
+ ]
 };
