@@ -1,3 +1,4 @@
-import { createRoot } from 'react-dom/client';
+import {createRoot,hydrateRoot} from 'react-dom/client';
 import CleanApp from './CleanApp';
-createRoot(document.getElementById('root')!).render(<CleanApp />);
+const root=document.getElementById('root')!;
+if(root.dataset.prerendered==='true' && !window.location.search){hydrateRoot(root,<CleanApp/>)}else{createRoot(root).render(<CleanApp/>)}
