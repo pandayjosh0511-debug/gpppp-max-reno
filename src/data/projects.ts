@@ -15,9 +15,9 @@ export const projects: Project[] = [
     "category": "Commercial",
     "shortDescription": "Retail project featured in our commercial portfolio.",
     "description": "Retail project featured in our commercial portfolio. Contact our team to discuss materials, dimensions and installation requirements.",
-    "image": "https://www.reno-decks.com/images/Comp1.png",
+    "image": "/images/projects/Comp1.png",
     "gallery": [
-      "https://www.reno-decks.com/images/Comp1.png"
+      "/images/projects/Comp1.png"
     ]
   },
   {
@@ -26,9 +26,9 @@ export const projects: Project[] = [
     "category": "Commercial",
     "shortDescription": "Restaurant project featured in our commercial portfolio.",
     "description": "Restaurant project featured in our commercial portfolio. Contact our team to discuss materials, dimensions and installation requirements.",
-    "image": "https://www.reno-decks.com/images/Comp2.png",
+    "image": "/images/projects/Comp2.png",
     "gallery": [
-      "https://www.reno-decks.com/images/Comp2.png"
+      "/images/projects/Comp2.png"
     ]
   },
   {
@@ -37,9 +37,9 @@ export const projects: Project[] = [
     "category": "Residential",
     "shortDescription": "Residential project in Long Marston, featured in our portfolio.",
     "description": "Residential project in Long Marston, featured in our portfolio. Contact our team to discuss materials, dimensions and installation requirements.",
-    "image": "https://www.reno-decks.com/images/Res1.png",
+    "image": "/images/projects/Res1.png",
     "gallery": [
-      "https://www.reno-decks.com/images/Res1.png"
+      "/images/projects/Res1.png"
     ]
   },
   {
@@ -48,9 +48,9 @@ export const projects: Project[] = [
     "category": "Residential",
     "shortDescription": "Residential project in Bishop Thornton, featured in our portfolio.",
     "description": "Residential project in Bishop Thornton, featured in our portfolio. Contact our team to discuss materials, dimensions and installation requirements.",
-    "image": "https://www.reno-decks.com/images/Res2.png",
+    "image": "/images/projects/Res2.png",
     "gallery": [
-      "https://www.reno-decks.com/images/Res2.png"
+      "/images/projects/Res2.png"
     ]
   }
 ];

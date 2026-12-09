@@ -75,8 +75,8 @@ export const services: Service[] = [
     title: 'Architectural Façade Solutions',
     shortDescription: 'Innovative exterior façade design and installation for corporate buildings, banks, shopping malls and commercial developments.',
     description: 'Innovative exterior façade design and installation for corporate buildings, banks, shopping malls and commercial developments.',
-    image: '/images/ChatGPT%20Image%20Dec%208%2C%202026%2C%2011_48_45%20AM-3.png',
-    gallery: ['/images/ChatGPT%20Image%20Dec%208%2C%202026%2C%2011_48_45%20AM-3.png'],
+    image: '/images/catalogue/Cladding%20Background.png',
+    gallery: ['/images/catalogue/Cladding%20Background.png'],
     applications: ['Corporate buildings', 'Banks', 'Shopping malls', 'Hotels', 'Office buildings', 'Commercial developments'],
   },
 ];
