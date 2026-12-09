@@ -114,3 +114,23 @@ export const categories = [
 export const allFinishes: string[] = Array.from(new Set(products.flatMap(p => p.finishes.map(f => f.name)))).sort();
 export function getProduct(slug: string): Product | undefined { return products.find(p => p.slug === slug || p.variants?.some(v => v.slug === slug)); }
 export function getRelatedProducts(slug: string, limit = 4): Product[] { const p = getProduct(slug); return p ? products.filter(x => x.slug !== slug && x.categorySlug === p.categorySlug).slice(0, limit) : []; }
+
+const catalogueUsdRate = 17.40; // ZAR per USD, reference 9 Dec 2026; indicative only.
+type CataloguePrice = {amount:number;vat:string;unit:string};
+function readCataloguePrice(raw:string|undefined,unit:string):CataloguePrice|undefined{
+ const match=raw?.match(/R\s*([\d,]+(?:\.\d{1,2})?)/i);if(!match)return;
+ const amount=Number(match[1].replace(/,/g,''));if(!Number.isFinite(amount)||amount<=0)return;
+ return {amount,vat:/ex\s*VAT/i.test(raw!)?'excl. VAT':/incl\.?\s*VAT/i.test(raw!)?'incl. VAT':'VAT to be confirmed',unit};
+}
+export function cataloguePrice(product:Product,selection?:string){
+ const detail=product.details.find(d=>/^Original price per (plank|board|baluster)$/i.test(d.label));
+ const unit=detail?.label.replace(/^Original price /i,'')||'per item';
+ const original=product.details.find(d=>d.label==='Original shop price')?.value;
+ const convert=(v:Variant)=>readCataloguePrice(v.archivedPrice,unit)??(v.price!==null?{amount:v.price,vat:'VAT to be confirmed',unit}:undefined);
+ const selected=selection?selectedVariant(product,selection):undefined;
+ const candidates=selected?[convert(selected)]:product.variants?.length?product.variants.map(convert):[readCataloguePrice(original??detail?.value,unit)??(product.price!==null?{amount:product.price,vat:'VAT to be confirmed',unit}:undefined)];
+ const known=candidates.filter((x):x is CataloguePrice=>!!x).sort((a,b)=>a.amount-b.amount);
+ const lowest=known[0];if(!lowest)return {text:'Price on enquiry',usd:'',note:''};
+ const prefix=!selected&&(known.length!==candidates.length||known.some(x=>x.amount!==lowest.amount))?'From ':'';
+ return {text:prefix+'R '+lowest.amount.toFixed(2),usd:'≈ '+prefix+'US$ '+(lowest.amount/catalogueUsdRate).toFixed(2),note:lowest.unit+' · '+lowest.vat};
+}
