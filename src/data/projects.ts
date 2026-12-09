@@ -11,10 +11,10 @@ export type Project = {
 export const projects: Project[] = [
   {
     "slug": "the-proshop",
-    "title": "The ProShop",
+    "title": "Commercial project 01",
     "category": "Commercial",
-    "shortDescription": "From the RenoDecks project portfolio.",
-    "description": "A project featured in the original RenoDecks portfolio. Contact our team for further details.",
+    "shortDescription": "Retail project featured in our commercial portfolio.",
+    "description": "Retail project featured in our commercial portfolio. Contact our team to discuss materials, dimensions and installation requirements.",
     "image": "https://www.reno-decks.com/images/Comp1.png",
     "gallery": [
       "https://www.reno-decks.com/images/Comp1.png"
@@ -22,10 +22,10 @@ export const projects: Project[] = [
   },
   {
     "slug": "burger-king",
-    "title": "Burger King",
+    "title": "Commercial project 02",
     "category": "Commercial",
-    "shortDescription": "From the RenoDecks project portfolio.",
-    "description": "A project featured in the original RenoDecks portfolio. Contact our team for further details.",
+    "shortDescription": "Restaurant project featured in our commercial portfolio.",
+    "description": "Restaurant project featured in our commercial portfolio. Contact our team to discuss materials, dimensions and installation requirements.",
     "image": "https://www.reno-decks.com/images/Comp2.png",
     "gallery": [
       "https://www.reno-decks.com/images/Comp2.png"
@@ -35,8 +35,8 @@ export const projects: Project[] = [
     "slug": "long-marston",
     "title": "Long Marston",
     "category": "Residential",
-    "shortDescription": "From the RenoDecks project portfolio.",
-    "description": "A project featured in the original RenoDecks portfolio. Contact our team for further details.",
+    "shortDescription": "Residential project in Long Marston, featured in our portfolio.",
+    "description": "Residential project in Long Marston, featured in our portfolio. Contact our team to discuss materials, dimensions and installation requirements.",
     "image": "https://www.reno-decks.com/images/Res1.png",
     "gallery": [
       "https://www.reno-decks.com/images/Res1.png"
@@ -46,8 +46,8 @@ export const projects: Project[] = [
     "slug": "bishop-thornton",
     "title": "Bishop Thornton",
     "category": "Residential",
-    "shortDescription": "From the RenoDecks project portfolio.",
-    "description": "A project featured in the original RenoDecks portfolio. Contact our team for further details.",
+    "shortDescription": "Residential project in Bishop Thornton, featured in our portfolio.",
+    "description": "Residential project in Bishop Thornton, featured in our portfolio. Contact our team to discuss materials, dimensions and installation requirements.",
     "image": "https://www.reno-decks.com/images/Res2.png",
     "gallery": [
       "https://www.reno-decks.com/images/Res2.png"
