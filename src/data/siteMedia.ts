@@ -11,7 +11,7 @@ export const media={
  philosophy:photo(4,'Architectural deck corridor — AI-enhanced photograph',1600,1000),
  services:{
  'composite-decking':photo(1,'Grey decking in a residential garden — AI-enhanced photograph',1200,900,'center 80%'),
- 'timber-decking':slot('Confirmed natural timber decking photograph'),
+ 'timber-decking':{src:"/images/catalogue/timber/balau-decking.jpeg",label:'Balau timber product photograph',width:1200,height:900,position:'center'},
  'architectural-cladding':photo(9,'Architectural screening detail — AI-enhanced photograph',1200,900,'left center'),
  'pergolas':photo(6,'Covered outdoor entertainment area — AI-enhanced photograph',1200,900,'center 35%'),
  'balustrades':photo(5,'Deck and cable balustrade — AI-enhanced photograph'),
