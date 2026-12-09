@@ -71,3 +71,14 @@ header .nav,body:has(.mh) header .nav{background-image:none!important;position:s
 .honey-accent:after,.colour-section:after,.about-intro:after,.commercial-band:before,.about-intro:before,.rd-proof-hero.honeycomb:after,.rd-about-hero:after{filter:drop-shadow(0 0 3px rgba(234,182,70,.42)) drop-shadow(0 0 8px rgba(234,182,70,.19))}
 @media(min-width:761px){.rd-proof-hero.honeycomb:after{opacity:.85}.honey-accent:after,.colour-section:after,.about-intro:after{opacity:.63}}
 @media(max-width:760px){.rd-core-image img,.about-photo img{box-shadow:0 0 0 1px rgba(195,151,69,.22),0 3px 12px rgba(224,181,90,.20)}.service-card,.commercial-card{box-shadow:0 2px 10px rgba(207,162,78,.13)}}
+
+/* Stronger warm-white architectural backlighting on key photographs only. */
+.rd-proof-hero{box-shadow:inset 0 -2px 0 rgba(233,190,103,.8),0 6px 22px rgba(218,170,77,.30),0 0 36px rgba(240,207,142,.18)}
+.rd-core-image img,.about-photo img,.premium-mosaic img:first-child{box-shadow:0 0 0 1px rgba(216,174,92,.48),0 0 12px rgba(246,210,142,.44),0 7px 28px rgba(216,174,92,.32),0 0 38px rgba(245,215,149,.20)}
+.rd-project-photo,.commercial-card,.service-card{box-shadow:0 3px 18px rgba(218,174,86,.23),0 0 0 1px rgba(216,174,92,.15)}
+@media(max-width:760px){
+ .mh-hero{box-shadow:inset 0 -2px 0 rgba(233,190,103,.8),0 5px 17px rgba(218,170,77,.30)}
+ .mh-about-photo{filter:drop-shadow(0 0 10px rgba(235,185,83,.58))}
+ .mh-project-grid a{box-shadow:0 0 0 1px rgba(216,174,92,.20),0 3px 16px rgba(218,174,86,.27)}
+ .rd-core-image img,.about-photo img,.premium-mosaic img:first-child{box-shadow:0 0 0 1px rgba(216,174,92,.40),0 0 10px rgba(246,210,142,.38),0 5px 20px rgba(216,174,92,.29)}
+}
