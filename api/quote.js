@@ -1,7 +1,7 @@
 // Set RESEND_API_KEY and QUOTE_FROM in Vercel. QUOTE_FROM must be a verified sender.
 export default async function handler(req,res){
  if(req.method!=='POST'){res.setHeader('Allow','POST');return res.status(405).json({error:'Method not allowed.'})}
- const b=typeof req.body==='string'?JSON.parse(req.body):req.body||{};
+ let b;try{b=typeof req.body==='string'?JSON.parse(req.body):req.body||{}}catch{return res.status(400).json({error:'Invalid enquiry data.'})}if(!b||typeof b!=='object'||Array.isArray(b))return res.status(400).json({error:'Invalid enquiry data.'});
  const limits={name:100,phone:40,email:150,type:100,size:20,location:150,message:4000};
  for(const [key,max] of Object.entries(limits)){if(typeof b[key]!=='string'||!b[key].trim()||b[key].length>max)return res.status(400).json({error:'Please complete all required fields.'})}
  if(b.website||!/^\S+@\S+\.\S+$/.test(b.email)||!Number.isFinite(Number(b.size))||Number(b.size)<=0||Number(b.size)>1000000||b.phone.replace(/\D/g,'').length<7)return res.status(400).json({error:'Please check your contact details and project size.'});
