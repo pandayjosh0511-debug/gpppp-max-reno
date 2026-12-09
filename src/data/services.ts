@@ -13,7 +13,7 @@ export const services: Service[] = [
   {
     slug: 'composite-decking',
     title: 'Composite Decking',
-    shortDescription: 'Engineered composite decking that combines natural beauty with lasting performance.',
+    shortDescription: 'Premium composite decking design, supply and professional installation.',
     description:
       'Our composite decking range brings together the warmth and character of natural timber with the dimensional stability and low maintenance of modern engineered materials. Designed for residential and commercial outdoor living, each board offers a refined surface that retains its appearance through seasons of use.',
     image: '/images/ChatGPT%20Image%20Dec%208%2C%202026%2C%2011_48_41%20AM-1.png',
@@ -33,7 +33,7 @@ export const services: Service[] = [
   {
     slug: 'architectural-cladding',
     title: 'Architectural Cladding',
-    shortDescription: 'Sculptural cladding systems that transform facades and feature walls.',
+    shortDescription: 'Contemporary cladding systems that enhance building appearance and performance.',
     description:
       'Architectural cladding defines the character of a building. Our 2D and 3D cladding systems create surfaces with depth, shadow and warmth — from monolithic facades to intimate feature walls. Each system is engineered for durability and designed for architectural expression.',
     image: '/images/ChatGPT%20Image%20Dec%208%2C%202026%2C%2011_48_45%20AM-3.png',
@@ -43,7 +43,7 @@ export const services: Service[] = [
   {
     slug: 'pergolas',
     title: 'Pergolas',
-    shortDescription: 'Architectural pergola structures for shaded outdoor living.',
+    shortDescription: 'Bespoke pergola design and installation for residential and commercial environments.',
     description:
       'A pergola brings architecture to the garden — defining outdoor rooms, creating shade and introducing vertical rhythm. Our pergola systems pair with our decking and cladding ranges for cohesive outdoor environments designed for relaxation and entertaining.',
     image: '/images/ChatGPT%20Image%20Dec%208%2C%202026%2C%2011_48_46%20AM-4.png',
@@ -69,6 +69,15 @@ export const services: Service[] = [
     image: '/images/ChatGPT%20Image%20Dec%208%2C%202026%2C%2011_48_47%20AM-6.png',
     gallery: ['/images/ChatGPT%20Image%20Dec%208%2C%202026%2C%2011_48_47%20AM-6.png'],
     applications: ['Complete outdoor rooms', 'Entertainment areas', 'Poolside environments', 'Rooftop terraces', 'Hospitality spaces'],
+  },
+  {
+    slug: 'architectural-facade-solutions',
+    title: 'Architectural Façade Solutions',
+    shortDescription: 'Innovative exterior façade design and installation for corporate buildings, banks, shopping malls and commercial developments.',
+    description: 'Innovative exterior façade design and installation for corporate buildings, banks, shopping malls and commercial developments.',
+    image: '/images/ChatGPT%20Image%20Dec%208%2C%202026%2C%2011_48_45%20AM-3.png',
+    gallery: ['/images/ChatGPT%20Image%20Dec%208%2C%202026%2C%2011_48_45%20AM-3.png'],
+    applications: ['Corporate buildings', 'Banks', 'Shopping malls', 'Hotels', 'Office buildings', 'Commercial developments'],
   },
 ];
 
