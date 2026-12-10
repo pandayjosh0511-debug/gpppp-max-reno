@@ -76,12 +76,12 @@
       label: 'Contact us',
       keys: ['contact', 'phone', 'call', 'email', 'address', 'whatsapp', 'number', 'hours', 'open', 'visit', 'showroom'],
       text: function () {
-        var t = 'South Africa – Cape Town: ' + CONFIG.phoneDisplay + '\nZimbabwe: +263 78 134 7860' + '\nEmail: ' + CONFIG.email;
+        var t = 'South Africa – Cape Town: ' + CONFIG.phoneDisplay + '\nZimbabwe – Harare: +263 78 134 7860' + '\nEmail: ' + CONFIG.email;
         if (CONFIG.address) t += '\nAddress: ' + CONFIG.address;
         if (CONFIG.hours) t += '\nHours: ' + CONFIG.hours;
         return t;
       },
-      links: [['WhatsApp South Africa – Cape Town', 'https://wa.me/' + CONFIG.whatsapp], ['Call us', 'tel:+' + CONFIG.whatsapp], ['Zimbabwe WhatsApp', 'https://wa.me/263781347860']]
+      links: [['WhatsApp South Africa – Cape Town', 'https://wa.me/' + CONFIG.whatsapp], ['Call us', 'tel:+' + CONFIG.whatsapp], ['WhatsApp Zimbabwe – Harare', 'https://wa.me/263781347860']]
     }
   };
   var MENU = ['services', 'material', 'price', 'process', 'catalogue', 'area', 'contact'];
@@ -224,8 +224,9 @@
     flow.step = 'done'; var s = summary();
     say('bot', 'Thank you, ' + flow.d.name + '. Tap below to send your request to our team. Nothing is sent until you tap.');
     setChips([
-      { label: 'Send on WhatsApp', cls: 'solid', fn: function () { window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(s), '_blank', 'noopener'); flow = null; say('bot', 'Opening WhatsApp. Anything else?'); mainMenu(); } },
-      { label: 'Email instead', fn: function () { window.location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Design consultation request') + '&body=' + encodeURIComponent(s); flow = null; mainMenu(); } },
+      { label: 'WhatsApp South Africa – Cape Town', fn: function () { window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(s), '_blank', 'noopener'); flow = null; say('bot', 'Opening WhatsApp. Anything else?'); mainMenu(); } },
+      { label: 'Send enquiry by email', fn: function () { window.location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Design consultation request') + '&body=' + encodeURIComponent(s); flow = null; mainMenu(); } },
+      { label: 'WhatsApp Zimbabwe – Harare', fn: function () { window.open('https://wa.me/263781347860?text=' + encodeURIComponent(s), '_blank', 'noopener'); flow = null; mainMenu(); } },
       cancelChip()
     ]);
   }
