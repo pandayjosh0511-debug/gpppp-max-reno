@@ -79,3 +79,6 @@ h1,h2{font-weight:600;letter-spacing:-.045em}h3{font-weight:600;letter-spacing:-
 
 /* Original supplied logo, without independent text or symbols. */
 .brand.brand-original{display:flex;align-items:center;flex:none;padding:5px 0}.brand-original img{display:block;width:78px;height:auto;object-fit:contain;transform:none;aspect-ratio:170/168}@media(max-width:700px){.brand-original img{width:66px}}
+
+/* Horizontal original-style brand lockup and shared copyright line. */
+.brand.brand-horizontal{flex:0 1 auto;min-width:0}.brand.brand-horizontal img{display:block;width:clamp(225px,24vw,365px);max-width:100%;height:auto;aspect-ratio:580/112;object-fit:contain;transform:none}.footer-copyright{border-top:1px solid #ffffff45;margin-top:24px;padding-top:18px;padding-bottom:18px;text-align:center;font-size:12px;line-height:1.5;color:white}@media(max-width:700px){.brand.brand-horizontal img{width:min(295px,calc(100vw - 100px))}.footer-copyright{font-size:11px}}
