@@ -67,3 +67,12 @@ h1,h2{font-weight:600;letter-spacing:-.045em}h3{font-weight:600;letter-spacing:-
 
 /* Logo alignment and original decking emblem only. */
 .brand{align-items:center}.brand-symbol{display:block;object-fit:contain;transform:none;align-self:center}.brand-type>span{display:flex;align-items:center;white-space:nowrap;line-height:1.05;letter-spacing:-.045em}.brand-type b{font-weight:400;color:#565a56}.brand-deckmarks{display:block;width:clamp(25px,3vw,42px);height:auto;flex:none;margin-left:5px;color:#858b84}.brand-type small{display:block;line-height:1.35;margin-top:4px;white-space:nowrap}@media(max-width:700px){.brand-type>span{font-size:clamp(17px,5.4vw,24px)}.brand-deckmarks{width:25px;margin-left:3px}.brand-type small{font-size:clamp(7px,1.9vw,8px)}}
+
+/* Align the logo components to a single horizontal wordmark axis. */
+.brand{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:9px}
+.brand-symbol{width:44px;height:35px;align-self:start;margin-top:1px;object-fit:contain;transform:none}
+.brand-type{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.brand-type>span{display:flex;align-items:center;line-height:1;letter-spacing:-.045em}
+.brand-deckmarks{align-self:center;width:36px;height:24px;margin-left:7px;transform:rotate(-27deg);overflow:visible}
+.brand-type small{margin-top:5px;line-height:1.2}
+@media(max-width:700px){.brand{gap:6px}.brand-symbol{width:32px;height:25px;margin-top:0}.brand-deckmarks{width:24px;height:18px;margin-left:5px}.brand-type small{margin-top:4px}}
