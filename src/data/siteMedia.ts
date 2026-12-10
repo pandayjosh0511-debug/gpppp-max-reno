@@ -7,13 +7,14 @@ const extra=(i:number,label:string):PhotoSpec=>({src:'/images/'+encodeURICompone
 export const galleryPhotos=[extra(0,'Ocean-view pool deck'),extra(1,'Residential pool decking'),extra(2,'Architectural terrace and cladding'),extra(3,'Poolside decking and pergola')];
 // Internal content placeholders: fill only with confirmed details.
 export const projectDetails:Record<string,{location:string;material:string}>={};
+const timberDeck:PhotoSpec={src:'/images/'+encodeURIComponent('Warm Modern Deck and Pool Retreat.png'),label:'Installed natural timber decking',width:1248,height:1248};
 export const media={
  hero:photo(2,'Coastal deck and pool',2400,1200,'center 65%'),
  heroSlides:[photo(8,'Stepped poolside decking',2400,1200),photo(3,'Wraparound residential deck',2400,1200),photo(10,'Garden pool surround',2400,1200,'center 65%')],
  philosophy:photo(4,'Architectural deck corridor',1600,1000),
  services:{
  'composite-decking':photo(1,'Grey decking in a residential garden',1200,900,'center 80%'),
- 'timber-decking':slot('Natural timber deck photo needed'),
+ 'timber-decking':timberDeck,
  'architectural-cladding':photo(9,'Architectural screening detail',1200,900,'left center'),
  'pergolas':photo(6,'Covered outdoor entertainment area',1200,900,'center 35%'),
  'balustrades':photo(5,'Deck and cable balustrade'),
@@ -21,6 +22,8 @@ export const media={
  'outdoor-living-solutions':photo(6,'Outdoor living space'),
  },
  projects:[
+ ...galleryPhotos.map(spec=>({category:'Residential',title:spec.label,spec})),
+ {category:'Residential',title:'Natural timber poolside decking',spec:timberDeck},
  {category:'Residential',title:'Coastal poolside decking',spec:photo(2,'Coastal decking and pool')},
  {category:'Residential',title:'Wraparound decking',spec:photo(3,'Wraparound deck')},
  {category:'Residential',title:'Deck and balustrades',spec:photo(4,'Deck corridor and railings')},
@@ -41,3 +44,5 @@ export const media={
 };
 
 export const commercialPhotos:PhotoSpec[]=["09_03_09 AM-1","09_03_16 AM-2","09_03_22 AM-3","09_03_28 AM-4","09_03_34 AM-5","09_04_15 AM-6","09_04_22 AM-7","09_04_28 AM-8"].map((name,i)=>({src:'/images/'+encodeURIComponent('ChatGPT Image Dec 10, 2026, '+name+'.png'),label:'Commercial façade — view '+(i+1),width:i===0||i===4||i===6?1056:1408,height:i===0||i===4||i===6?1408:1056}));
+
+commercialPhotos.push(...[["Modern Cantilevered Pergola Construction-6.png","Cantilevered pergola — construction stage"],["Modern Pergola Building Construction Collage-3.png","Pergola and cladding — construction details"],["Modern Pergola Construction Montage-2.png","Commercial pergola — installation details"],["Modern Pergola Construction Site-4.png","Commercial pergola — site progress"],["Modern Pergola Under Construction-1.png","Pergola — construction stage"],["Modern Slatted Facade Under Construction-5.png","Slatted façade — construction stage"]].map(([name,label])=>({src:'/images/'+encodeURIComponent(name),label,width:1648,height:928})));
