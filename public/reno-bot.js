@@ -76,12 +76,12 @@
       label: 'Contact us',
       keys: ['contact', 'phone', 'call', 'email', 'address', 'whatsapp', 'number', 'hours', 'open', 'visit', 'showroom'],
       text: function () {
-        var t = 'South Africa: ' + CONFIG.phoneDisplay + '\nZimbabwe: +263 78 134 7860' + '\nEmail: ' + CONFIG.email;
+        var t = 'South Africa – Cape Town: ' + CONFIG.phoneDisplay + '\nZimbabwe: +263 78 134 7860' + '\nEmail: ' + CONFIG.email;
         if (CONFIG.address) t += '\nAddress: ' + CONFIG.address;
         if (CONFIG.hours) t += '\nHours: ' + CONFIG.hours;
         return t;
       },
-      links: [['WhatsApp us', 'https://wa.me/' + CONFIG.whatsapp], ['Call us', 'tel:+' + CONFIG.whatsapp], ['Zimbabwe WhatsApp', 'https://wa.me/263781347860']]
+      links: [['WhatsApp South Africa – Cape Town', 'https://wa.me/' + CONFIG.whatsapp], ['Call us', 'tel:+' + CONFIG.whatsapp], ['Zimbabwe WhatsApp', 'https://wa.me/263781347860']]
     }
   };
   var MENU = ['services', 'material', 'price', 'process', 'catalogue', 'area', 'contact'];
