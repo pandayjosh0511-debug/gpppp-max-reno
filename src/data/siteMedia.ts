@@ -37,3 +37,5 @@ export const media={
  {src:'/images/catalogue/Composite%20Decking/Andes%20Range/ash-product.jpg',label:'Andes Ash decking',width:1200,height:800}
  ]
 };
+
+export const commercialPhotos:PhotoSpec[]=["09_03_09 AM-1","09_03_16 AM-2","09_03_22 AM-3","09_03_28 AM-4","09_03_34 AM-5","09_04_15 AM-6","09_04_22 AM-7","09_04_28 AM-8"].map((name,i)=>({src:'/images/'+encodeURIComponent('ChatGPT Image Dec 10, 2026, '+name+'.png'),label:'Commercial façade — view '+(i+1),width:i===0||i===4||i===6?1056:1408,height:i===0||i===4||i===6?1408:1056}));
