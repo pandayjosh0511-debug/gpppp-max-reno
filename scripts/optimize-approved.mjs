@@ -1,5 +1,5 @@
-import {mkdir,readFile,access} from 'node:fs/promises';
-const names=["10_42_05 PM-1","10_42_07 PM-2","10_42_09 PM-3","10_42_11 PM-4","10_42_13 PM-5","10_42_14 PM-6","10_42_17 PM-7","10_42_18 PM-8","10_42_20 PM-9","10_42_22 PM-10"];
-await mkdir('public/images/approved',{recursive:true});
-let sharp;try{sharp=(await import('sharp')).default}catch{console.warn('Optional sharp not installed; original PNGs remain available.')}
-if(sharp){for(let i=0;i<names.length;i++){const input='public/images/ChatGPT Image Dec 9, 2026, '+names[i]+'.png';try{await access(input);await sharp(input).resize({width:1800,height:1800,fit:'inside',withoutEnlargement:true}).webp({quality:80}).toFile('public/images/approved/project-'+(i+1)+'.webp')}catch(e){console.warn('Photo conversion failed:',input,String(e))}}}
+import {mkdir,readdir,stat} from 'node:fs/promises';
+import {join,dirname,relative} from 'node:path';
+let sharp;try{sharp=(await import('sharp')).default}catch{console.warn('Sharp unavailable; original images remain available.')}
+async function walk(dir){const entries=await readdir(dir,{withFileTypes:true});for(const e of entries){const path=join(dir,e.name);if(e.isDirectory()){if(!['optimized','approved'].includes(e.name))await walk(path);continue}if(!/\.(png|jpe?g|webp)$/i.test(e.name))continue;const base=join('public/images/optimized',relative('public/images',path)).replace(/\.[^.]+$/,'');await mkdir(dirname(base),{recursive:true});for(const [suffix,width,limit] of [['card',1100,200000],['hero',1900,300000]]){if(suffix==='hero'&&!/^ChatGPT Image/i.test(e.name))continue;try{let data;for(let quality=82;quality>=40;quality-=7){data=await sharp(path).rotate().resize({width,height:width,fit:'inside',withoutEnlargement:true}).webp({quality}).toBuffer();if(data.length<=limit)break}const {writeFile}=await import('node:fs/promises');await writeFile(base+'.'+suffix+'.webp',data);if(data.length>limit)console.warn('Image over target:',path,data.length)}catch(err){console.warn('Optimization failed:',path,String(err))}}}}
+if(sharp)await walk('public/images');
